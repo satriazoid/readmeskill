@@ -19,10 +19,15 @@
 
 | エージェント | スキルフォルダ |
 |---|---|
-| Codex CLI、Cursor、Grok、OpenCode、pi、Antigravity（共有） | `~/.agents/skills/` |
-| Claude Code | `~/.claude/skills/` |
-| OpenCode（ネイティブ） | `~/.config/opencode/skills/` |
-| Codex（レガシー） | `~/.codex/skills/` |
+| Codex CLI | `~/.agents/skills/`（推奨）、`~/.codex/skills/`（レガシー） |
+| Claude Code | `~/.claude/skills/` - `~/.agents/skills/` は読みません |
+| Cursor、Grok | `~/.cursor/skills/`。どちらも `~/.agents/skills/` も読みます |
+| OpenCode | `~/.config/opencode/skills/`。`~/.agents/skills/` と `~/.claude/skills/` も読みます |
+| pi | `~/.pi/agent/skills/`。`~/.agents/skills/` も読みます |
+| Antigravity CLI | `~/.gemini/config/skills/` または `~/.gemini/skills/`。`~/.agents/skills/` も読みます |
+| SKILL.md を読み込まないエージェント | `SKILL.md` の本文を `AGENTS.md`、`CLAUDE.md`、`.cursor/rules/` に貼ります |
+
+`~/.agents/skills/` は Codex、Cursor、Grok、OpenCode、pi、Antigravity が共通で読むフォルダです。Claude Code だけは例外で、`~/.claude/skills/` に別途コピーが必要です。
 
 Windows（PowerShell）、共有フォルダ:
 
@@ -50,7 +55,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 2. エージェントをリロードします。Claude Code と OpenCode はスキルフォルダを監視して読み込みますが、Codex と Cursor は一覧に出すために再起動が必要な場合があります。
 3. ファイルの先頭が `name: readme-writing-capitalpluse` であることを確認します。`description` はエージェントがタスクを照合する根拠なので、そのままにします。
 
-`main` を追わずに特定の release に固定する場合は、URL の `main` を `v0.3.0` に置き換えます。更新する場合は同じコマンドを再実行します。`-OutFile` と `-o` はどちらも既存ファイルを上書きします。
+`main` を追わずに特定の release に固定する場合は、URL の `main` を `v0.4.0` に置き換えます。更新する場合は同じコマンドを再実行します。`-OutFile` と `-o` はどちらも既存ファイルを上書きします。
 
 手動の方法: https://github.com/satriazoid/readmeskill/blob/main/SKILL.md を開き、Raw をクリックして、上記のフォルダに `SKILL.md` として保存します。
 

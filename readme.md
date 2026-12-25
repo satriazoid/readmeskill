@@ -4,7 +4,7 @@
 
 [![Format](https://img.shields.io/badge/Format-SKILL.md-blue.svg)](https://code.claude.com/docs/en/skills)
 [![Agent](https://img.shields.io/badge/Agent-OpenCode-green.svg)](https://opencode.ai/)
-[![Release](https://img.shields.io/badge/Release-v0.3.0-blue.svg)](https://github.com/satriazoid/readmeskill/releases)
+[![Release](https://img.shields.io/badge/Release-v0.4.0-blue.svg)](https://github.com/satriazoid/readmeskill/releases)
 
 ## Files
 
@@ -20,10 +20,15 @@ The skill is one Markdown file. Copy `SKILL.md` into the skills folder your agen
 
 | Agent | Skills folder |
 |---|---|
-| Codex CLI, Cursor, Grok, OpenCode, pi, Antigravity (shared) | `~/.agents/skills/` |
-| Claude Code | `~/.claude/skills/` |
-| OpenCode (native) | `~/.config/opencode/skills/` |
-| Codex (legacy) | `~/.codex/skills/` |
+| Codex CLI | `~/.agents/skills/` (preferred) or `~/.codex/skills/` (legacy) |
+| Claude Code | `~/.claude/skills/` - it does not read `~/.agents/skills` |
+| Cursor, Grok | `~/.cursor/skills/`; both also read `~/.agents/skills` |
+| OpenCode | `~/.config/opencode/skills/`; also reads `~/.agents/skills` and `~/.claude/skills` |
+| pi | `~/.pi/agent/skills/`; also reads `~/.agents/skills` |
+| Antigravity CLI | `~/.gemini/config/skills/` or `~/.gemini/skills/`; also reads `~/.agents/skills` |
+| Agent with no SKILL.md loading | paste the body of `SKILL.md` into `AGENTS.md`, `CLAUDE.md`, or `.cursor/rules/` |
+
+`~/.agents/skills/` is the one folder Codex, Cursor, Grok, OpenCode, pi and Antigravity all read. Claude Code is the exception and needs its own copy under `~/.claude/skills/`.
 
 Windows (PowerShell), shared folder:
 
@@ -43,7 +48,15 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
   -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
 ```
 
-Project scope: put the same file at `.agents/skills/readme-writing-capitalpluse/SKILL.md` in the repo root; Claude Code reads `.claude/skills/` there instead, and Codex also reads `.codex/skills/`.
+Claude Code needs the second copy:
+
+```bash
+mkdir -p ~/.claude/skills/readme-writing-capitalpluse
+curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
+  -o ~/.claude/skills/readme-writing-capitalpluse/SKILL.md
+```
+
+Project scope: put the same file at `.agents/skills/readme-writing-capitalpluse/SKILL.md` in the repo root; Claude Code reads `.claude/skills/` there instead, and Codex also reads `.codex/skills/`. Cursor and Grok additionally read `.cursor/skills/`.
 
 Steps:
 
@@ -51,7 +64,7 @@ Steps:
 2. Reload the agent. Claude Code and OpenCode watch their skill folders and pick the file up; Codex and Cursor may need a restart to list it.
 3. Check the file starts with `name: readme-writing-capitalpluse`. `description` is what the agent matches tasks against, so leave it intact.
 
-To pin a release instead of the moving `main` branch, replace `main` in the URL with `v0.3.0`. To update, run the same command again: `-OutFile` and `-o` overwrite the existing file.
+To pin a release instead of the moving `main` branch, replace `main` in the URL with `v0.4.0`. To update, run the same command again: `-OutFile` and `-o` overwrite the existing file.
 
 Manual fallback: open https://github.com/satriazoid/readmeskill/blob/main/SKILL.md, click Raw, and save the page as `SKILL.md` in the folder above.
 
@@ -87,9 +100,9 @@ Real checks on `SKILL.md` (not placeholders):
 |---|---|
 | File format | Single SKILL.md, same pattern as `antitextai` |
 | Frontmatter | `name`, `description` (**57 chars**, < 60), `platforms` complete |
-| Antitextai `verify --strict` | **0 dirty** on v0.1.0, v0.2.0 and v0.3.0 |
-| Size | 12,497 bytes (v0.1.0); 13,462 bytes (v0.2.0); 14,306 bytes (v0.3.0) |
-| Release download | `SKILL.md` from raw `main` fetched with `Invoke-WebRequest`, **v0.3.0, 14,306 bytes** |
+| Antitextai `verify --strict` | **0 dirty** on v0.1.0, v0.2.0 and v0.4.0 |
+| Size | 12,497 bytes (v0.1.0); 13,462 bytes (v0.2.0); 14,306 bytes (v0.4.0) |
+| Release download | `SKILL.md` from raw `main` fetched with `Invoke-WebRequest`, **v0.4.0, 14,306 bytes** |
 | Install status | active at `~/.config/opencode/skills/readme-writing-capitalpluse/` |
 
 ## Folder Structure

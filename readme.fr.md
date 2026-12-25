@@ -19,10 +19,13 @@ La compétence est un seul fichier Markdown. Copiez `SKILL.md` dans le dossier d
 
 | Agent | Dossier de compétences |
 |---|---|
-| Codex CLI, Cursor, Grok, OpenCode, pi, Antigravity (partagé) | `~/.agents/skills/` |
-| Claude Code | `~/.claude/skills/` |
-| OpenCode (natif) | `~/.config/opencode/skills/` |
-| Codex (hérité) | `~/.codex/skills/` |
+| Codex CLI | `~/.agents/skills/` (recommandé) ou `~/.codex/skills/` (hérité) |
+| Claude Code | `~/.claude/skills/` - il ne lit pas `~/.agents/skills` |
+| Cursor, Grok | `~/.cursor/skills/` ; tous deux lisent aussi `~/.agents/skills` |
+| OpenCode | `~/.config/opencode/skills/` ; lit aussi `~/.agents/skills` et `~/.claude/skills` |
+| pi | `~/.pi/agent/skills/` ; lit aussi `~/.agents/skills` |
+| Antigravity CLI | `~/.gemini/config/skills/` ou `~/.gemini/skills/` ; lit aussi `~/.agents/skills` |
+| Agent sans chargement de SKILL.md | collez le corps de `SKILL.md` dans `AGENTS.md`, `CLAUDE.md` ou `.cursor/rules/` |
 
 Windows (PowerShell), dossier partagé :
 
@@ -42,7 +45,16 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
   -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
 ```
 
-Portée projet : placez le même fichier dans `.agents/skills/readme-writing-capitalpluse/SKILL.md` à la racine du dépôt ; Claude Code y lit `.claude/skills/` et Codex lit aussi `.codex/skills/`.
+Claude Code a besoin de la seconde copie :
+
+```bash
+mkdir -p ~/.claude/skills/readme-writing-capitalpluse
+curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
+  -o ~/.claude/skills/readme-writing-capitalpluse/SKILL.md
+```
+
+
+Portée projet : placez le même fichier dans `.agents/skills/readme-writing-capitalpluse/SKILL.md` à la racine du dépôt ; Claude Code y lit `.claude/skills/`, Codex lit aussi `.codex/skills/`, et Cursor et Grok lisent `.cursor/skills/`.
 
 Étapes :
 
@@ -50,7 +62,7 @@ Portée projet : placez le même fichier dans `.agents/skills/readme-writing-cap
 2. Rechargez l'agent. Claude Code et OpenCode surveillent leur dossier de compétences et l'adoptent ; Codex et Cursor peuvent nécessiter un redémarrage pour le lister.
 3. Vérifiez que le fichier commence par `name: readme-writing-capitalpluse`. `description` est ce que l'agent utilise pour correspondre aux tâches, alors laissez-la intacte.
 
-Pour épingler une release au lieu de suivre `main`, remplacez `main` dans l'URL par `v0.3.0`. Mise à jour : relancez la même commande ; `-OutFile` et `-o` écrasent le fichier existant.
+Pour épingler une release au lieu de suivre `main`, remplacez `main` dans l'URL par `v0.4.0`. Mise à jour : relancez la même commande ; `-OutFile` et `-o` écrasent le fichier existant.
 
 Méthode manuelle : ouvrez https://github.com/satriazoid/readmeskill/blob/main/SKILL.md, cliquez sur Raw, puis enregistrez la page sous `SKILL.md` dans le dossier ci-dessus.
 

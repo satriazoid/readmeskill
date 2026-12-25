@@ -19,10 +19,13 @@
 
 | Агент | Папка навыков |
 |---|---|
-| Codex CLI, Cursor, Grok, OpenCode, pi, Antigravity (общая) | `~/.agents/skills/` |
-| Claude Code | `~/.claude/skills/` |
-| OpenCode (нативный) | `~/.config/opencode/skills/` |
-| Codex (устаревшая) | `~/.codex/skills/` |
+| Codex CLI | `~/.agents/skills/` (рекомендуется) или `~/.codex/skills/` (устаревшая) |
+| Claude Code | `~/.claude/skills/` - не читает `~/.agents/skills` |
+| Cursor, Grok | `~/.cursor/skills/`; оба также читают `~/.agents/skills` |
+| OpenCode | `~/.config/opencode/skills/`; также читает `~/.agents/skills` и `~/.claude/skills` |
+| pi | `~/.pi/agent/skills/`; также читает `~/.agents/skills` |
+| Antigravity CLI | `~/.gemini/config/skills/` или `~/.gemini/skills/`; также читает `~/.agents/skills` |
+| Агент без загрузки SKILL.md | вставьте тело `SKILL.md` в `AGENTS.md`, `CLAUDE.md` или `.cursor/rules/` |
 
 Windows (PowerShell), общая папка:
 
@@ -42,7 +45,16 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
   -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
 ```
 
-Уровень проекта: положите тот же файл в `.agents/skills/readme-writing-capitalpluse/SKILL.md` в корне репозитория; Claude Code читает там `.claude/skills/`, а Codex также читает `.codex/skills/`.
+Claude Code нужна вторая копия:
+
+```bash
+mkdir -p ~/.claude/skills/readme-writing-capitalpluse
+curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
+  -o ~/.claude/skills/readme-writing-capitalpluse/SKILL.md
+```
+
+
+Уровень проекта: положите тот же файл в `.agents/skills/readme-writing-capitalpluse/SKILL.md` в корне репозитория; Claude Code читает там `.claude/skills/`, Codex также читает `.codex/skills/`, а Cursor и Grok читают `.cursor/skills/`.
 
 Шаги:
 
@@ -50,7 +62,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 2. Перезагрузите агента. Claude Code и OpenCode следят за своими папками навыков и подхватят файл; Codex и Cursor могут потребовать перезапуска, чтобы показать его.
 3. Убедитесь, что файл начинается с `name: readme-writing-capitalpluse`. `description` - то, по чему агент сопоставляет задачи, поэтому оставьте её без изменений.
 
-Чтобы зафиксировать release вместо следования за `main`, замените `main` в URL на `v0.3.0`. Обновление: снова выполните ту же команду; `-OutFile` и `-o` перезаписывают существующий файл.
+Чтобы зафиксировать release вместо следования за `main`, замените `main` в URL на `v0.4.0`. Обновление: снова выполните ту же команду; `-OutFile` и `-o` перезаписывают существующий файл.
 
 Ручной способ: откройте https://github.com/satriazoid/readmeskill/blob/main/SKILL.md, нажмите Raw и сохраните страницу как `SKILL.md` в папке выше.
 

@@ -36,10 +36,17 @@ scans; the `readme.*.md` files are documentation and are never loaded.
 
 | Agent | Skills folder |
 |---|---|
-| Codex CLI, Cursor, Grok, OpenCode, pi, Antigravity (shared) | `~/.agents/skills/` |
-| Claude Code | `~/.claude/skills/` |
-| OpenCode (native) | `~/.config/opencode/skills/` |
-| Codex (legacy) | `~/.codex/skills/` |
+| Codex CLI | `~/.agents/skills/` (preferred) or `~/.codex/skills/` (legacy) |
+| Claude Code | `~/.claude/skills/` - it does not read `~/.agents/skills` |
+| Cursor, Grok | `~/.cursor/skills/`; both also read `~/.agents/skills` |
+| OpenCode | `~/.config/opencode/skills/`; also reads `~/.agents/skills` and `~/.claude/skills` |
+| pi | `~/.pi/agent/skills/`; also reads `~/.agents/skills` |
+| Antigravity CLI | `~/.gemini/config/skills/` or `~/.gemini/skills/`; also reads `~/.agents/skills` |
+| Agent with no SKILL.md loading | paste the body of `SKILL.md` into `AGENTS.md`, `CLAUDE.md`, or `.cursor/rules/` |
+
+`~/.agents/skills/` is the one folder Codex, Cursor, Grok, OpenCode, pi and
+Antigravity all read. Claude Code is the exception and needs its own copy under
+`~/.claude/skills/`.
 
 Windows (PowerShell), shared folder:
 
@@ -61,8 +68,8 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 ```
 
 Project scope: put the same file at `.agents/skills/readme-writing-capitalpluse/SKILL.md`
-in the repo root; Claude Code reads `.claude/skills/` there instead, and Codex also
-reads `.codex/skills/`.
+in the repo root; Claude Code reads `.claude/skills/` there instead, Codex also
+reads `.codex/skills/`, and Cursor and Grok read `.cursor/skills/`.
 
 Steps:
 

@@ -19,10 +19,13 @@
 
 | الوكيل | مجلد المهارات |
 |---|---|
-| Codex CLI و Cursor و Grok و OpenCode و pi و Antigravity (مشترك) | `~/.agents/skills/` |
-| Claude Code | `~/.claude/skills/` |
-| OpenCode (أصلي) | `~/.config/opencode/skills/` |
-| Codex (قديم) | `~/.codex/skills/` |
+| Codex CLI | `~/.agents/skills/` (موصى به) أو `~/.codex/skills/` (قديم) |
+| Claude Code | `~/.claude/skills/` - لا يقرأ `~/.agents/skills` |
+| Cursor, Grok | `~/.cursor/skills/`; كلاهما يقرآن أيضًا `~/.agents/skills` |
+| OpenCode | `~/.config/opencode/skills/`; يقرأ أيضًا `~/.agents/skills` و `~/.claude/skills` |
+| pi | `~/.pi/agent/skills/`; يقرأ أيضًا `~/.agents/skills` |
+| Antigravity CLI | `~/.gemini/config/skills/` أو `~/.gemini/skills/`; يقرأ أيضًا `~/.agents/skills` |
+| وكيل بدون تحميل SKILL.md | الصق محتوى `SKILL.md` في `AGENTS.md` أو `CLAUDE.md` أو `.cursor/rules/` |
 
 Windows (PowerShell)، المجلد المشترك:
 
@@ -42,7 +45,16 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
   -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
 ```
 
-على مستوى المشروع: ضع نفس الملف في `.agents/skills/readme-writing-capitalpluse/SKILL.md` في جذر المستودع؛ يقرأ Claude Code `.claude/skills/` هناك، ويقرأ Codex أيضًا `.codex/skills/`.
+Claude Code يحتاج إلى نسخة ثانية:
+
+```bash
+mkdir -p ~/.claude/skills/readme-writing-capitalpluse
+curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
+  -o ~/.claude/skills/readme-writing-capitalpluse/SKILL.md
+```
+
+
+على مستوى المشروع: ضع نفس الملف في `.agents/skills/readme-writing-capitalpluse/SKILL.md` في جذر المستودع؛ يقرأ Claude Code `.claude/skills/` هناك، ويقرأ Codex أيضًا `.codex/skills/`، ويقرأ Cursor و Grok `.cursor/skills/`.
 
 الخطوات:
 
@@ -50,7 +62,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 2. أعد تحميل الوكيل. يراقب Claude Code و OpenCode مجلد مهاراتهما ويلتقطانه؛ وقد يحتاج Codex و Cursor إلى إعادة تشغيل لإدراجه.
 3. تأكد أن الملف يبدأ بـ `name: readme-writing-capitalpluse`. `description` هو ما يطابق عليه الوكيل المهام، فاتركه دون تغيير.
 
-للتثبيت على release بدلًا من تتبع `main`، استبدل `main` في الرابط بـ `v0.3.0`. التحديث: أعد تشغيل نفس الأمر؛ يستبدل `-OutFile` و `-o` الملف الموجود.
+للتثبيت على release بدلًا من تتبع `main`، استبدل `main` في الرابط بـ `v0.4.0`. التحديث: أعد تشغيل نفس الأمر؛ يستبدل `-OutFile` و `-o` الملف الموجود.
 
 الطريقة اليدوية: افتح https://github.com/satriazoid/readmeskill/blob/main/SKILL.md، وانقر Raw، واحفظ الصفحة باسم `SKILL.md` في المجلد أعلاه.
 

@@ -19,10 +19,15 @@ Skill ini adalah satu file Markdown. Salin `SKILL.md` ke folder skill yang dipin
 
 | Agen | Folder skill |
 |---|---|
-| Codex CLI, Cursor, Grok, OpenCode, pi, Antigravity (berbagi) | `~/.agents/skills/` |
-| Claude Code | `~/.claude/skills/` |
-| OpenCode (asli) | `~/.config/opencode/skills/` |
-| Codex (lama) | `~/.codex/skills/` |
+| Codex CLI | `~/.agents/skills/` (utama), `~/.codex/skills/` (lama) |
+| Claude Code | `~/.claude/skills/` - tidak membaca `~/.agents/skills` |
+| Cursor, Grok | `~/.cursor/skills/`; keduanya juga membaca `~/.agents/skills` |
+| OpenCode | `~/.config/opencode/skills/`; juga membaca `~/.agents/skills` dan `~/.claude/skills` |
+| pi | `~/.pi/agent/skills/`; juga membaca `~/.agents/skills` |
+| Antigravity CLI | `~/.gemini/config/skills/` atau `~/.gemini/skills/`; juga membaca `~/.agents/skills` |
+| Agen tanpa pemuat SKILL.md | tempel isi `SKILL.md` ke `AGENTS.md`, `CLAUDE.md`, atau `.cursor/rules/` |
+
+`~/.agents/skills/` adalah satu folder yang dibaca Codex, Cursor, Grok, OpenCode, pi, dan Antigravity. Claude Code pengecualian: ia butuh salinan sendiri di `~/.claude/skills/`.
 
 Windows (PowerShell), folder bersama:
 
@@ -50,7 +55,7 @@ Langkah:
 2. Muat ulang agen. Claude Code dan OpenCode memantau folder skill dan langsung membacanya; Codex dan Cursor mungkin perlu restart agar terdaftar.
 3. Pastikan file diawali `name: readme-writing-capitalpluse`. `description` adalah dasar agen mencocokkan tugas, jadi biarkan apa adanya.
 
-Untuk mengunci ke release tertentu alih-alih mengikuti `main`, ganti `main` pada URL dengan `v0.3.0`. Memperbarui: jalankan perintah yang sama lagi; `-OutFile` dan `-o` menimpa file lama.
+Untuk mengunci ke release tertentu alih-alih mengikuti `main`, ganti `main` pada URL dengan `v0.4.0`. Memperbarui: jalankan perintah yang sama lagi; `-OutFile` dan `-o` menimpa file lama.
 
 Cara manual: buka https://github.com/satriazoid/readmeskill/blob/main/SKILL.md, klik Raw, lalu simpan sebagai `SKILL.md` di folder di atas.
 

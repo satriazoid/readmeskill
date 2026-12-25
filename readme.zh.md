@@ -4,7 +4,7 @@
 
 [![Format](https://img.shields.io/badge/Format-SKILL.md-blue.svg)](https://code.claude.com/docs/en/skills)
 [![Agent](https://img.shields.io/badge/Agent-OpenCode-green.svg)](https://opencode.ai/)
-[![Release](https://img.shields.io/badge/Release-v0.3.0-blue.svg)](https://github.com/satriazoid/readmeskill/releases)
+[![Release](https://img.shields.io/badge/Release-v0.4.0-blue.svg)](https://github.com/satriazoid/readmeskill/releases)
 
 ## 文件
 
@@ -20,10 +20,13 @@
 
 | 代理 | 技能文件夹 |
 |---|---|
-| Codex CLI、Cursor、Grok、OpenCode、pi、Antigravity（共享） | `~/.agents/skills/` |
-| Claude Code | `~/.claude/skills/` |
-| OpenCode（原生） | `~/.config/opencode/skills/` |
-| Codex（旧版） | `~/.codex/skills/` |
+| Codex CLI | `~/.agents/skills/`（推荐）或 `~/.codex/skills/`（旧版） |
+| Claude Code | `~/.claude/skills/` - 不读取 `~/.agents/skills` |
+| Cursor, Grok | `~/.cursor/skills/`；两者也读取 `~/.agents/skills` |
+| OpenCode | `~/.config/opencode/skills/`；也读取 `~/.agents/skills` 和 `~/.claude/skills` |
+| pi | `~/.pi/agent/skills/`；也读取 `~/.agents/skills` |
+| Antigravity CLI | `~/.gemini/config/skills/` 或 `~/.gemini/skills/`；也读取 `~/.agents/skills` |
+| 不支持 SKILL.md 的代理 | 将 `SKILL.md` 的内容粘贴到 `AGENTS.md`、`CLAUDE.md` 或 `.cursor/rules/` |
 
 Windows（PowerShell），共享文件夹：
 
@@ -43,7 +46,16 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
   -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
 ```
 
-项目级：把同一文件放到仓库根目录的 `.agents/skills/readme-writing-capitalpluse/SKILL.md`；Claude Code 在那里改读 `.claude/skills/`，Codex 也会读 `.codex/skills/`。
+Claude Code 需要第二份副本：
+
+```bash
+mkdir -p ~/.claude/skills/readme-writing-capitalpluse
+curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
+  -o ~/.claude/skills/readme-writing-capitalpluse/SKILL.md
+```
+
+
+项目级：把同一文件放到仓库根目录的 `.agents/skills/readme-writing-capitalpluse/SKILL.md`；Claude Code 在那里改读 `.claude/skills/`，Codex 也会读 `.codex/skills/`，Cursor 和 Grok 读取 `.cursor/skills/`。
 
 步骤：
 
@@ -51,7 +63,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 2. 重载代理。Claude Code 和 OpenCode 会监视技能文件夹并自动读取；Codex 和 Cursor 可能需要重启才能列出。
 3. 确认文件开头为 `name: readme-writing-capitalpluse`。`description` 是代理匹配任务的依据，请保持原样。
 
-若要固定到某个 release 而不是随 `main` 变动，把 URL 中的 `main` 换成 `v0.3.0`。更新：重新运行同一命令，`-OutFile` 与 `-o` 都会覆盖原文件。
+若要固定到某个 release 而不是随 `main` 变动，把 URL 中的 `main` 换成 `v0.4.0`。更新：重新运行同一命令，`-OutFile` 与 `-o` 都会覆盖原文件。
 
 手动方式：打开 https://github.com/satriazoid/readmeskill/blob/main/SKILL.md，点击 Raw，另存为上述文件夹下的 `SKILL.md`。
 
@@ -87,9 +99,9 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 |---|---|
 | 文件格式 | 单文件 SKILL.md，与 `antitextai` 同一模式 |
 | Frontmatter | `name`、`description`（**57 字符**，< 60）、`platforms` 齐全 |
-| Antitextai `verify --strict` | v0.1.0、v0.2.0、v0.3.0 均为 **0 dirty** |
-| 大小 | 12,497 字节（v0.1.0）；13,462 字节（v0.2.0）；14,306 字节（v0.3.0） |
-| Release 下载 | 用 `Invoke-WebRequest` 从 raw `main` 获取 `SKILL.md`，**v0.3.0，14,306 字节** |
+| Antitextai `verify --strict` | v0.1.0、v0.2.0、v0.4.0 均为 **0 dirty** |
+| 大小 | 12,497 字节（v0.1.0）；13,462 字节（v0.2.0）；14,306 字节（v0.4.0） |
+| Release 下载 | 用 `Invoke-WebRequest` 从 raw `main` 获取 `SKILL.md`，**v0.4.0，14,306 字节** |
 | 安装状态 | 已激活于 `~/.config/opencode/skills/readme-writing-capitalpluse/` |
 
 ## 目录结构
