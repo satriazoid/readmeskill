@@ -101,7 +101,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | Frontmatter | `name`, `description` (**79 символов**), `platforms` полностью |
 | Antitextai `verify --strict` | не проверено в этой сессии (команда не выполнялась) |
 | Размер | **22 878 байт** (`SKILL.md`, v0.5.0); `readme.md` **6 910 байт** |
-| Релиз | тег **v0.5.0** запушен на коммит **f7e0e89**; GitHub Release опубликован **2026-12-25** с ассетом `SKILL.md` (**22 878 байт**) |
+| Релиз | тег **v0.5.0** запушен; GitHub Release опубликован **2026-12-25** с ассетом `SKILL.md` (**22 878 байт**) |
 | Docs | 6 вариантов в `docs/`, все цели переключателя языка существуют |
 | Статус установки | активен в `~/.claude/skills/readme-writing-capitalpluse/` и `~/.config/opencode/skills/readme-writing-capitalpluse/` |
 

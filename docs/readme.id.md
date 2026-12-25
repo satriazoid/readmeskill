@@ -102,7 +102,7 @@ Pengecekan nyata atas `SKILL.md` (bukan placeholder):
 | Frontmatter | `name`, `description` (**79 char**), `platforms` lengkap |
 | Antitextai `verify --strict` | tidak diverifikasi di sesi ini (perintah tidak dijalankan) |
 | Ukuran | **22.878 byte** (`SKILL.md`, v0.5.0); `readme.md` **6.910 byte** |
-| Rilis | tag **v0.5.0** sudah didorong di commit **f7e0e89**; GitHub Release terbit **2026-12-25** dengan aset `SKILL.md` (**22.878 byte**) |
+| Rilis | tag **v0.5.0**; GitHub Release terbit **2026-12-25** dengan aset `SKILL.md` (**22.878 byte**) |
 | Status pasang | aktif di `~/.claude/skills/readme-writing-capitalpluse/` dan `~/.config/opencode/skills/readme-writing-capitalpluse/` |
 | Docs | 6 varian di bawah `docs/`, semua target pengalih bahasa ada |
 

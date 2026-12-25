@@ -103,7 +103,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | Antitextai `verify --strict` | このセッションでは検証せず（コマンド未実行） |
 | サイズ | **22,878 バイト**（`SKILL.md`、v0.5.0）、`readme.md` **6,910 バイト** |
 | インストール状態 | `~/.claude/skills/readme-writing-capitalpluse/` と `~/.config/opencode/skills/readme-writing-capitalpluse/` で有効 |
-| リリース | タグ **v0.5.0** をコミット **f7e0e89** に push 済み。GitHub Release は **2026-12-25** に公開され、`SKILL.md` アセット（**22,878 バイト**）を添付 |
+| リリース | タグ **v0.5.0** を push 済み。GitHub Release は **2026-12-25** に公開され、`SKILL.md` アセット（**22,878 バイト**）を添付 |
 | Docs | `docs/` 配下に 6 言語版、言語切替の全リンク先が存在 |
 
 ## フォルダ構成

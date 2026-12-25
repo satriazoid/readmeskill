@@ -102,7 +102,7 @@ Real checks on `SKILL.md` from this working tree (measured, not placeholders):
 | File format | Single `SKILL.md`, same pattern as `antitextai` |
 | Frontmatter | `description` **79 chars**, no `#` or escaping issues; name matches folder |
 | Size | **22,878 bytes** (`SKILL.md`, v0.5.0); `readme.md` **6,910 bytes** |
-| Release | tag **v0.5.0** pushed at commit **f7e0e89**; GitHub Release published **2026-12-25** with a `SKILL.md` asset (**22,878 bytes**) |
+| Release | tag **v0.5.0**; GitHub Release published **2026-12-25** with a `SKILL.md` asset (**22,878 bytes**) |
 | Install status | present at `~/.claude/skills/readme-writing-capitalpluse/` and `~/.config/opencode/skills/readme-writing-capitalpluse/` |
 | Docs | 6 variants under `docs/`, all targets in the language switcher exist |
 

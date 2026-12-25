@@ -103,7 +103,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | Frontmatter | `name`、`description`（**79 字符**）、`platforms` 齐全 |
 | Antitextai `verify --strict` | 本会话中未验证（命令未运行） |
 | 大小 | **22,878 字节**（`SKILL.md`，v0.5.0）；`readme.md` **6,910 字节** |
-| Release | 标签 **v0.5.0** 已推送至提交 **f7e0e89**；GitHub Release 于 **2026-12-25** 发布，附 `SKILL.md` 资产（**22,878 字节**） |
+| Release | 标签 **v0.5.0** 已推送；GitHub Release 于 **2026-12-25** 发布，附 `SKILL.md` 资产（**22,878 字节**） |
 | 安装状态 | 已激活于 `~/.claude/skills/readme-writing-capitalpluse/` 和 `~/.config/opencode/skills/readme-writing-capitalpluse/` |
 | Docs | `docs/` 下有 6 个变体，语言切换器中的所有目标均存在 |
 

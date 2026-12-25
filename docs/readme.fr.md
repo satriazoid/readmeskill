@@ -101,7 +101,7 @@ Vérifications réelles sur `SKILL.md` (pas des placeholders) :
 | Frontmatter | `name`, `description` (**79 caractères**), `platforms` complet |
 | Antitextai `verify --strict` | non vérifié dans cette session (commande non exécutée) |
 | Taille | **22 878 octets** (`SKILL.md`, v0.5.0) ; `readme.md` **6 910 octets** |
-| Release | tag **v0.5.0** poussé sur le commit **f7e0e89** ; GitHub Release publiée le **2026-12-25** avec un asset `SKILL.md` (**22 878 octets**) |
+| Release | tag **v0.5.0** ; GitHub Release publiée le **2026-12-25** avec un asset `SKILL.md` (**22 878 octets**) |
 | État d'installation | actif dans `~/.claude/skills/readme-writing-capitalpluse/` et `~/.config/opencode/skills/readme-writing-capitalpluse/` |
 | Docs | 6 variantes sous `docs/`, toutes les cibles du sélecteur de langue existent |
 

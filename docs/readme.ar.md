@@ -101,7 +101,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | Frontmatter | `name` و `description` (**79 حرفا**) و `platforms` كامل |
 | Antitextai `verify --strict` | غير مُتحقق منه في هذه الجلسة (الأمر لم يُنفَّذ) |
 | الحجم | **22,878 بايت** (`SKILL.md`، v0.5.0)؛ `readme.md` **6,910 بايت** |
-| الإصدار | tag **v0.5.0** مدفوع إلى commit **f7e0e89**؛ GitHub Release منشور في **2026-12-25** مع أصل `SKILL.md` (**22,878 بايت**) |
+| الإصدار | tag **v0.5.0**؛ GitHub Release منشور في **2026-12-25** مع أصل `SKILL.md` (**22,878 بايت**) |
 | Docs | 6 نسخ تحت `docs/`، جميع أهداف محوّل اللغة موجودة |
 | حالة التثبيت | مفعّلة في `~/.claude/skills/readme-writing-capitalpluse/` و `~/.config/opencode/skills/readme-writing-capitalpluse/` |
 
