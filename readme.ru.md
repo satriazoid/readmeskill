@@ -3,7 +3,7 @@
 > Навык в одном файле (`SKILL.md`) для написания README.md по двум структурам: README портала (Type 1) и README подпроекта (Type 2).
 
 [![Format](https://img.shields.io/badge/Format-SKILL.md-blue.svg)](https://code.claude.com/docs/en/skills)
-[![Agent](https://img.shields.io/badge/Agent-OpenCode-green.svg)](https://opencode.ai/)
+[![Agent](https://img.shields.io/badge/Agent-Codex,_Cursor,_Grok,_OpenCode,_pi,_Antigravity,_Claude_Code-green.svg)](https://github.com/satriazoid/readmeskill#installation)
 
 ## Файлы
 

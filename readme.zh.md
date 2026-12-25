@@ -3,7 +3,7 @@
 > 单文件技能（`SKILL.md`），用于按两种布局编写 README.md：portal README（Type 1）与子项目 README（Type 2）。
 
 [![Format](https://img.shields.io/badge/Format-SKILL.md-blue.svg)](https://code.claude.com/docs/en/skills)
-[![Agent](https://img.shields.io/badge/Agent-OpenCode-green.svg)](https://opencode.ai/)
+[![Agent](https://img.shields.io/badge/Agent-Codex,_Cursor,_Grok,_OpenCode,_pi,_Antigravity,_Claude_Code-green.svg)](https://github.com/satriazoid/readmeskill#installation)
 [![Release](https://img.shields.io/badge/Release-v0.4.0-blue.svg)](https://github.com/satriazoid/readmeskill/releases)
 
 ## 文件

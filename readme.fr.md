@@ -3,7 +3,7 @@
 > Compétence en un seul fichier (`SKILL.md`) pour rédiger README.md selon deux structures : README portail (Type 1) et README de sous-projet (Type 2).
 
 [![Format](https://img.shields.io/badge/Format-SKILL.md-blue.svg)](https://code.claude.com/docs/en/skills)
-[![Agent](https://img.shields.io/badge/Agent-OpenCode-green.svg)](https://opencode.ai/)
+[![Agent](https://img.shields.io/badge/Agent-Codex,_Cursor,_Grok,_OpenCode,_pi,_Antigravity,_Claude_Code-green.svg)](https://github.com/satriazoid/readmeskill#installation)
 
 ## Fichiers
 
