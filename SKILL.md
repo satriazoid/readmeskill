@@ -56,15 +56,20 @@ New-Item -ItemType Directory -Force -Path $dir | Out-Null
 Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md" -OutFile "$dir\SKILL.md"
 ```
 
-For Claude Code, replace `.agents` with `.claude`. For OpenCode's native folder,
-replace `.agents\skills` with `.config\opencode\skills`.
-
 macOS / Linux:
 
 ```bash
 mkdir -p ~/.agents/skills/readme-writing-capitalpluse
 curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
   -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
+```
+
+Claude Code needs the second copy:
+
+```bash
+mkdir -p ~/.claude/skills/readme-writing-capitalpluse
+curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
+  -o ~/.claude/skills/readme-writing-capitalpluse/SKILL.md
 ```
 
 Project scope: put the same file at `.agents/skills/readme-writing-capitalpluse/SKILL.md`
@@ -80,7 +85,7 @@ Steps:
    what the agent matches tasks against, so leave it intact.
 
 To pin a release instead of the moving `main` branch, replace `main` in the URL with
-`v0.3.0`. To update, run the same command again: `-OutFile` and `-o` overwrite the
+`v0.4.0`. To update, run the same command again: `-OutFile` and `-o` overwrite the
 existing file.
 
 Manual fallback: open https://github.com/satriazoid/readmeskill/blob/main/SKILL.md,

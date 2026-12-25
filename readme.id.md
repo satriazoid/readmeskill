@@ -37,8 +37,6 @@ New-Item -ItemType Directory -Force -Path $dir | Out-Null
 Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md" -OutFile "$dir\SKILL.md"
 ```
 
-Untuk Claude Code, ganti `.agents` dengan `.claude`. Untuk folder asli OpenCode, ganti `.agents\skills` dengan `.config\opencode\skills`.
-
 macOS / Linux:
 
 ```bash
@@ -47,7 +45,15 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
   -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
 ```
 
-Tingkat proyek: taruh file yang sama di `.agents/skills/readme-writing-capitalpluse/SKILL.md` di akar repo; Claude Code membaca `.claude/skills/` di sana, dan Codex juga membaca `.codex/skills/`.
+Claude Code butuh salinan kedua:
+
+```bash
+mkdir -p ~/.claude/skills/readme-writing-capitalpluse
+curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
+  -o ~/.claude/skills/readme-writing-capitalpluse/SKILL.md
+```
+
+Tingkat proyek: taruh file yang sama di `.agents/skills/readme-writing-capitalpluse/SKILL.md` di akar repo; Claude Code membaca `.claude/skills/` di sana, Codex juga membaca `.codex/skills/`, dan Cursor serta Grok membaca `.cursor/skills/`.
 
 Langkah:
 

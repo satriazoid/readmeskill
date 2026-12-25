@@ -37,8 +37,6 @@ New-Item -ItemType Directory -Force -Path $dir | Out-Null
 Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md" -OutFile "$dir\SKILL.md"
 ```
 
-Claude Code の場合は `.agents` を `.claude` に置き換えます。OpenCode のネイティブフォルダの場合は `.agents\skills` を `.config\opencode\skills` に置き換えます。
-
 macOS / Linux:
 
 ```bash
@@ -47,7 +45,15 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
   -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
 ```
 
-プロジェクトスコープ: リポジトリのルートの `.agents/skills/readme-writing-capitalpluse/SKILL.md` に同じファイルを置きます。Claude Code はそこでは `.claude/skills/` を読み、Codex も `.codex/skills/` を読みます。
+Claude Code には 2 つ目のコピーが必要です:
+
+```bash
+mkdir -p ~/.claude/skills/readme-writing-capitalpluse
+curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
+  -o ~/.claude/skills/readme-writing-capitalpluse/SKILL.md
+```
+
+プロジェクトスコープ: リポジトリのルートの `.agents/skills/readme-writing-capitalpluse/SKILL.md` に同じファイルを置きます。Claude Code はそこでは `.claude/skills/` を読み、Codex も `.codex/skills/` を読み、Cursor と Grok は `.cursor/skills/` を読みます。
 
 手順:
 

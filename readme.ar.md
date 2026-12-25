@@ -35,8 +35,6 @@ New-Item -ItemType Directory -Force -Path $dir | Out-Null
 Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md" -OutFile "$dir\SKILL.md"
 ```
 
-لتطبيق Claude Code، استبدل `.agents` بـ `.claude`. لمجلد OpenCode الأصلي، استبدل `.agents\skills` بـ `.config\opencode\skills`.
-
 macOS / Linux:
 
 ```bash
