@@ -64,7 +64,7 @@ Langkah:
 2. Muat ulang agen. Claude Code dan OpenCode memantau folder skill dan langsung membacanya; Codex dan Cursor mungkin perlu restart agar terdaftar.
 3. Pastikan file diawali `name: readme-writing-capitalpluse`. `description` adalah dasar agen mencocokkan tugas, jadi biarkan apa adanya.
 
-Untuk mengunci ke release tertentu alih-alih mengikuti `main`, ganti `main` pada URL dengan tag terbaru `v0.4.1`; `v0.5.0` saat ini hanya ada di `main` dan mengembalikan 404 sampai tag-nya didorong. Memperbarui: jalankan perintah yang sama lagi; `-OutFile` dan `-o` menimpa file lama.
+Untuk mengunci ke release tertentu alih-alih mengikuti `main`, ganti `main` pada URL dengan tag saat ini `v0.5.0` (`v0.4.0` dan `v0.4.1` masih bisa dipatok). File yang sama juga dilampirkan pada release v0.5.0: https://github.com/satriazoid/readmeskill/releases/download/v0.5.0/SKILL.md. Memperbarui: jalankan perintah yang sama lagi; `-OutFile` dan `-o` menimpa file lama.
 
 Cara manual: buka https://github.com/satriazoid/readmeskill/blob/main/SKILL.md, klik Raw, lalu simpan sebagai `SKILL.md` di folder di atas.
 
@@ -101,8 +101,8 @@ Pengecekan nyata atas `SKILL.md` (bukan placeholder):
 | Format file | SKILL.md tunggal, pola sama dengan `antitextai` |
 | Frontmatter | `name`, `description` (**79 char**), `platforms` lengkap |
 | Antitextai `verify --strict` | tidak diverifikasi di sesi ini (perintah tidak dijalankan) |
-| Ukuran | **22.835 byte** (`SKILL.md`, v0.5.0); `readme.md` **6.263 byte** sebelum penulisan ulang |
-| Tag rilis | `git tag` lokal kosong; remote hanya punya **v0.4.0**, **v0.4.1** - tidak ada tag **v0.5.0**, jadi tidak ada unduhan yang dipatok untuk versi ini |
+| Ukuran | **22.878 byte** (`SKILL.md`, v0.5.0); `readme.md` **6.910 byte** |
+| Rilis | tag **v0.5.0** sudah didorong di commit **f7e0e89**; GitHub Release terbit **2026-12-25** dengan aset `SKILL.md` (**22.878 byte**) |
 | Status pasang | aktif di `~/.claude/skills/readme-writing-capitalpluse/` dan `~/.config/opencode/skills/readme-writing-capitalpluse/` |
 | Docs | 6 varian di bawah `docs/`, semua target pengalih bahasa ada |
 

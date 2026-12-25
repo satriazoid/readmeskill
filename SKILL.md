@@ -93,7 +93,8 @@ Steps:
 
 To pin a release instead of the moving `main` branch, replace `main` in the URL with
 `v0.5.0`. To update, run the same command again: `-OutFile` and `-o` overwrite the
-existing file. (No release tag exists yet; pinning returns 404 until a tag is pushed.)
+existing file. Tags `v0.4.0`, `v0.4.1` and `v0.5.0` exist; `v0.5.0` is also attached
+to its GitHub release as a `SKILL.md` asset.
 
 Manual fallback: open https://github.com/satriazoid/readmeskill/blob/main/SKILL.md,
 click Raw, and save the page as `SKILL.md` in the folder above.

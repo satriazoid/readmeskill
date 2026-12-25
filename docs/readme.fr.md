@@ -63,7 +63,7 @@ Portée projet : placez le même fichier dans `.agents/skills/readme-writing-cap
 2. Rechargez l'agent. Claude Code et OpenCode surveillent leur dossier de compétences et l'adoptent ; Codex et Cursor peuvent nécessiter un redémarrage pour le lister.
 3. Vérifiez que le fichier commence par `name: readme-writing-capitalpluse`. `description` est ce que l'agent utilise pour correspondre aux tâches, alors laissez-la intacte.
 
-Pour épingler une release au lieu de suivre `main`, remplacez `main` dans l'URL par le dernier tag `v0.4.1` ; `v0.5.0` n'existe pour l'instant que sur `main` et renvoie 404 tant que le tag n'est pas poussé. Mise à jour : relancez la même commande ; `-OutFile` et `-o` écrasent le fichier existant.
+Pour épingler une release au lieu de suivre `main`, remplacez `main` dans l'URL par le tag courant `v0.5.0` (`v0.4.0` et `v0.4.1` restent épinglables). Le même fichier est aussi attaché à la release v0.5.0 : https://github.com/satriazoid/readmeskill/releases/download/v0.5.0/SKILL.md. Mise à jour : relancez la même commande ; `-OutFile` et `-o` écrasent le fichier existant.
 
 Méthode manuelle : ouvrez https://github.com/satriazoid/readmeskill/blob/main/SKILL.md, cliquez sur Raw, puis enregistrez la page sous `SKILL.md` dans le dossier ci-dessus.
 
@@ -100,8 +100,8 @@ Vérifications réelles sur `SKILL.md` (pas des placeholders) :
 | Format du fichier | SKILL.md unique, même modèle que `antitextai` |
 | Frontmatter | `name`, `description` (**79 caractères**), `platforms` complet |
 | Antitextai `verify --strict` | non vérifié dans cette session (commande non exécutée) |
-| Taille | **22 835 octets** (`SKILL.md`, v0.5.0) ; `readme.md` **6 263 octets** avant réécriture |
-| Tag de release | `git tag` local vide ; le remote n'a que **v0.4.0** et **v0.4.1** - pas de tag **v0.5.0**, donc aucun téléchargement épinglé pour cette version |
+| Taille | **22 878 octets** (`SKILL.md`, v0.5.0) ; `readme.md` **6 910 octets** |
+| Release | tag **v0.5.0** poussé sur le commit **f7e0e89** ; GitHub Release publiée le **2026-12-25** avec un asset `SKILL.md` (**22 878 octets**) |
 | État d'installation | actif dans `~/.claude/skills/readme-writing-capitalpluse/` et `~/.config/opencode/skills/readme-writing-capitalpluse/` |
 | Docs | 6 variantes sous `docs/`, toutes les cibles du sélecteur de langue existent |
 

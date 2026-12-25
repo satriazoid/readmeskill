@@ -64,7 +64,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 2. エージェントをリロードします。Claude Code と OpenCode はスキルフォルダを監視して読み込みますが、Codex と Cursor は一覧に出すために再起動が必要な場合があります。
 3. ファイルの先頭が `name: readme-writing-capitalpluse` であることを確認します。`description` はエージェントがタスクを照合する根拠なので、そのままにします。
 
-`main` を追わずに特定の release に固定する場合は、URL の `main` を最新タグ `v0.4.1` に置き換えます。`v0.5.0` は現在 `main` 上にのみ存在し、タグを push するまで 404 になります。更新する場合は同じコマンドを再実行します。`-OutFile` と `-o` はどちらも既存ファイルを上書きします。
+`main` を追わずに特定の release に固定する場合は、URL の `main` を現在のタグ `v0.5.0` に置き換えます（`v0.4.0` と `v0.4.1` も固定できます）。同じファイルは v0.5.0 release にも添付されています: https://github.com/satriazoid/readmeskill/releases/download/v0.5.0/SKILL.md。更新する場合は同じコマンドを再実行します。`-OutFile` と `-o` はどちらも既存ファイルを上書きします。
 
 手動の方法: https://github.com/satriazoid/readmeskill/blob/main/SKILL.md を開き、Raw をクリックして、上記のフォルダに `SKILL.md` として保存します。
 
@@ -101,9 +101,9 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | ファイル形式 | 単一 SKILL.md、`antitextai` と同じ構成 |
 | Frontmatter | `name`、`description`（**79 文字**）、`platforms` 完備 |
 | Antitextai `verify --strict` | このセッションでは検証せず（コマンド未実行） |
-| サイズ | **22,835 バイト**（`SKILL.md`、v0.5.0）、`readme.md` 書き換え前 **6,263 バイト** |
+| サイズ | **22,878 バイト**（`SKILL.md`、v0.5.0）、`readme.md` **6,910 バイト** |
 | インストール状態 | `~/.claude/skills/readme-writing-capitalpluse/` と `~/.config/opencode/skills/readme-writing-capitalpluse/` で有効 |
-| リリースタグ | ローカル `git tag` は空、リモートには **v0.4.0** と **v0.4.1** のみ - **v0.5.0** タグはなく、このバージョンの固定ダウンロードはなし |
+| リリース | タグ **v0.5.0** をコミット **f7e0e89** に push 済み。GitHub Release は **2026-12-25** に公開され、`SKILL.md` アセット（**22,878 バイト**）を添付 |
 | Docs | `docs/` 配下に 6 言語版、言語切替の全リンク先が存在 |
 
 ## フォルダ構成

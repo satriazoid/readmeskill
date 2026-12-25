@@ -65,7 +65,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 2. 重载代理。Claude Code 和 OpenCode 会监视技能文件夹并自动读取；Codex 和 Cursor 可能需要重启才能列出。
 3. 确认文件开头为 `name: readme-writing-capitalpluse`。`description` 是代理匹配任务的依据，请保持原样。
 
-若要固定到某个 release 而不是随 `main` 变动，把 URL 中的 `main` 换成最新标签 `v0.4.1`；`v0.5.0` 目前只在 `main` 上，打标签之前会返回 404。更新：重新运行同一命令，`-OutFile` 与 `-o` 都会覆盖原文件。
+若要固定到某个 release 而不是随 `main` 变动，把 URL 中的 `main` 换成当前标签 `v0.5.0`（`v0.4.0`、`v0.4.1` 仍可固定）。同一文件也附在 v0.5.0 release 上：https://github.com/satriazoid/readmeskill/releases/download/v0.5.0/SKILL.md。更新：重新运行同一命令，`-OutFile` 与 `-o` 都会覆盖原文件。
 
 手动方式：打开 https://github.com/satriazoid/readmeskill/blob/main/SKILL.md，点击 Raw，另存为上述文件夹下的 `SKILL.md`。
 
@@ -102,8 +102,8 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | 文件格式 | 单文件 SKILL.md，与 `antitextai` 同一模式 |
 | Frontmatter | `name`、`description`（**79 字符**）、`platforms` 齐全 |
 | Antitextai `verify --strict` | 本会话中未验证（命令未运行） |
-| 大小 | **22,835 字节**（`SKILL.md`，v0.5.0）；`readme.md` 重写前 **6,263 字节** |
-| Release 标签 | 本地 `git tag` 为空；远端仅有 **v0.4.0**、**v0.4.1** - 没有 **v0.5.0** 标签，因此该版本没有可固定的下载 |
+| 大小 | **22,878 字节**（`SKILL.md`，v0.5.0）；`readme.md` **6,910 字节** |
+| Release | 标签 **v0.5.0** 已推送至提交 **f7e0e89**；GitHub Release 于 **2026-12-25** 发布，附 `SKILL.md` 资产（**22,878 字节**） |
 | 安装状态 | 已激活于 `~/.claude/skills/readme-writing-capitalpluse/` 和 `~/.config/opencode/skills/readme-writing-capitalpluse/` |
 | Docs | `docs/` 下有 6 个变体，语言切换器中的所有目标均存在 |
 

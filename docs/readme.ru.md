@@ -63,7 +63,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 2. Перезагрузите агента. Claude Code и OpenCode следят за своими папками навыков и подхватят файл; Codex и Cursor могут потребовать перезапуска, чтобы показать его.
 3. Убедитесь, что файл начинается с `name: readme-writing-capitalpluse`. `description` - то, по чему агент сопоставляет задачи, поэтому оставьте её без изменений.
 
-Чтобы зафиксировать release вместо следования за `main`, замените `main` в URL на последний тег `v0.4.1`; `v0.5.0` пока есть только на `main` и отдаёт 404, пока тег не запушен. Обновление: снова выполните ту же команду; `-OutFile` и `-o` перезаписывают существующий файл.
+Чтобы зафиксировать release вместо следования за `main`, замените `main` в URL на текущий тег `v0.5.0` (`v0.4.0` и `v0.4.1` тоже можно фиксировать). Тот же файл приложен к release v0.5.0: https://github.com/satriazoid/readmeskill/releases/download/v0.5.0/SKILL.md. Обновление: снова выполните ту же команду; `-OutFile` и `-o` перезаписывают существующий файл.
 
 Ручной способ: откройте https://github.com/satriazoid/readmeskill/blob/main/SKILL.md, нажмите Raw и сохраните страницу как `SKILL.md` в папке выше.
 
@@ -100,8 +100,8 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | Формат файла | один SKILL.md, тот же приём, что и у `antitextai` |
 | Frontmatter | `name`, `description` (**79 символов**), `platforms` полностью |
 | Antitextai `verify --strict` | не проверено в этой сессии (команда не выполнялась) |
-| Размер | **22 835 байт** (`SKILL.md`, v0.5.0); `readme.md` **6 263 байта** до переписи |
-| Тег релиза | локальный `git tag` пуст; на remote только **v0.4.0** и **v0.4.1** - тега **v0.5.0** нет, фиксированной загрузки для этой версии нет |
+| Размер | **22 878 байт** (`SKILL.md`, v0.5.0); `readme.md` **6 910 байт** |
+| Релиз | тег **v0.5.0** запушен на коммит **f7e0e89**; GitHub Release опубликован **2026-12-25** с ассетом `SKILL.md` (**22 878 байт**) |
 | Docs | 6 вариантов в `docs/`, все цели переключателя языка существуют |
 | Статус установки | активен в `~/.claude/skills/readme-writing-capitalpluse/` и `~/.config/opencode/skills/readme-writing-capitalpluse/` |
 

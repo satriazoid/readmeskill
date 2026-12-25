@@ -63,7 +63,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 2. أعد تحميل الوكيل. يراقب Claude Code و OpenCode مجلد مهاراتهما ويلتقطانه؛ وقد يحتاج Codex و Cursor إلى إعادة تشغيل لإدراجه.
 3. تأكد أن الملف يبدأ بـ `name: readme-writing-capitalpluse`. `description` هو ما يطابق عليه الوكيل المهام، فاتركه دون تغيير.
 
-للتثبيت على release بدلًا من تتبع `main`، استبدل `main` في الرابط بأحدث tag وهو `v0.4.1`؛ `v0.5.0` موجود حاليًا على `main` فقط ويعيد 404 حتى يُدفع الـtag. التحديث: أعد تشغيل نفس الأمر؛ يستبدل `-OutFile` و `-o` الملف الموجود.
+للتثبيت على release بدلًا من تتبع `main`، استبدل `main` في الرابط بالـtag الحالي `v0.5.0` (وما زال **v0.4.0** و **v0.4.1** قابلين للتثبيت). الملف نفسه مرفق أيضًا بـ release v0.5.0: https://github.com/satriazoid/readmeskill/releases/download/v0.5.0/SKILL.md. التحديث: أعد تشغيل نفس الأمر؛ يستبدل `-OutFile` و `-o` الملف الموجود.
 
 الطريقة اليدوية: افتح https://github.com/satriazoid/readmeskill/blob/main/SKILL.md، وانقر Raw، واحفظ الصفحة باسم `SKILL.md` في المجلد أعلاه.
 
@@ -100,8 +100,8 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | صيغة الملف | SKILL.md واحد، بنفس نمط `antitextai` |
 | Frontmatter | `name` و `description` (**79 حرفا**) و `platforms` كامل |
 | Antitextai `verify --strict` | غير مُتحقق منه في هذه الجلسة (الأمر لم يُنفَّذ) |
-| الحجم | **22,835 بايت** (`SKILL.md`، v0.5.0)؛ `readme.md` **6,263 بايت** قبل إعادة الكتابة |
-| Tag الإصدار | `git tag` المحلي فارغ؛ على remote يوجد فقط **v0.4.0** و **v0.4.1** - لا يوجد tag لـ **v0.5.0**، فلا تنزيل مثبَّت لهذه النسخة |
+| الحجم | **22,878 بايت** (`SKILL.md`، v0.5.0)؛ `readme.md` **6,910 بايت** |
+| الإصدار | tag **v0.5.0** مدفوع إلى commit **f7e0e89**؛ GitHub Release منشور في **2026-12-25** مع أصل `SKILL.md` (**22,878 بايت**) |
 | Docs | 6 نسخ تحت `docs/`، جميع أهداف محوّل اللغة موجودة |
 | حالة التثبيت | مفعّلة في `~/.claude/skills/readme-writing-capitalpluse/` و `~/.config/opencode/skills/readme-writing-capitalpluse/` |
 

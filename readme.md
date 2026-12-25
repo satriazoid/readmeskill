@@ -64,7 +64,7 @@ Steps:
 2. Reload the agent. Claude Code and OpenCode watch their skill folders and pick the file up; Codex and Cursor may need a restart to list it.
 3. Check the file starts with `name: readme-writing-capitalpluse`. `description` is what the agent matches tasks against, so leave it intact.
 
-The `main` branch is the only moving ref. Local `git tag` is empty; the remote already carries `v0.4.0` and `v0.4.1`, so pinning the URL to `v0.5.0` returns 404 until that tag is pushed.
+To pin instead of following `main`, replace `main` in the URL with `v0.5.0`, the current release tag (`v0.4.0` and `v0.4.1` are still pinnable). The same file is also attached to the v0.5.0 release: https://github.com/satriazoid/readmeskill/releases/download/v0.5.0/SKILL.md
 
 Manual fallback: open https://github.com/satriazoid/readmeskill/blob/main/SKILL.md, click Raw, and save the page as `SKILL.md` in the folder above.
 
@@ -101,8 +101,8 @@ Real checks on `SKILL.md` from this working tree (measured, not placeholders):
 |---|---|
 | File format | Single `SKILL.md`, same pattern as `antitextai` |
 | Frontmatter | `description` **79 chars**, no `#` or escaping issues; name matches folder |
-| Size | **22,835 bytes** (`SKILL.md`, v0.5.0); `readme.md` **6,263 bytes** before this rewrite |
-| Release tag | local `git tag` empty; remote has **v0.4.0**, **v0.4.1** only - no **v0.5.0** tag, so no pinned download for this version |
+| Size | **22,878 bytes** (`SKILL.md`, v0.5.0); `readme.md` **6,910 bytes** |
+| Release | tag **v0.5.0** pushed at commit **f7e0e89**; GitHub Release published **2026-12-25** with a `SKILL.md` asset (**22,878 bytes**) |
 | Install status | present at `~/.claude/skills/readme-writing-capitalpluse/` and `~/.config/opencode/skills/readme-writing-capitalpluse/` |
 | Docs | 6 variants under `docs/`, all targets in the language switcher exist |
 
