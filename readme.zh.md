@@ -4,6 +4,7 @@
 
 [![Format](https://img.shields.io/badge/Format-SKILL.md-blue.svg)](https://code.claude.com/docs/en/skills)
 [![Agent](https://img.shields.io/badge/Agent-OpenCode-green.svg)](https://opencode.ai/)
+[![Release](https://img.shields.io/badge/Release-v0.3.0-blue.svg)](https://github.com/satriazoid/readmeskill/releases)
 
 ## 文件
 
@@ -12,6 +13,49 @@
 | `SKILL.md` | 技能定义：frontmatter + When to Use、Prerequisites、两种 README 类型、Procedure、Results Table Rules、Skeleton、Pitfalls、Verification、Languages |
 | `readme.md` | 英文 README（默认） |
 | `readme.zh.md`、`readme.id.md`、`readme.ja.md`、`readme.fr.md`、`readme.ar.md`、`readme.ru.md` | 本 README 的中文、印尼文、日文、法文、阿拉伯文、俄文版本 |
+
+## 安装
+
+该技能是一个 Markdown 文件。把 `SKILL.md` 复制到你的代理扫描的技能文件夹即可；`readme.*.md` 只是文档，不会被加载。
+
+| 代理 | 技能文件夹 |
+|---|---|
+| Codex CLI、Cursor、Grok、OpenCode、pi、Antigravity（共享） | `~/.agents/skills/` |
+| Claude Code | `~/.claude/skills/` |
+| OpenCode（原生） | `~/.config/opencode/skills/` |
+| Codex（旧版） | `~/.codex/skills/` |
+
+Windows（PowerShell），共享文件夹：
+
+```powershell
+$dir = "$env:USERPROFILE\.agents\skills\readme-writing-capitalpluse"
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md" -OutFile "$dir\SKILL.md"
+```
+
+Claude Code 请把 `.agents` 换成 `.claude`；OpenCode 原生文件夹请把 `.agents\skills` 换成 `.config\opencode\skills`。
+
+macOS / Linux：
+
+```bash
+mkdir -p ~/.agents/skills/readme-writing-capitalpluse
+curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
+  -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
+```
+
+项目级：把同一文件放到仓库根目录的 `.agents/skills/readme-writing-capitalpluse/SKILL.md`；Claude Code 在那里改读 `.claude/skills/`，Codex 也会读 `.codex/skills/`。
+
+步骤：
+
+1. 按你的代理和操作系统运行上面的命令。
+2. 重载代理。Claude Code 和 OpenCode 会监视技能文件夹并自动读取；Codex 和 Cursor 可能需要重启才能列出。
+3. 确认文件开头为 `name: readme-writing-capitalpluse`。`description` 是代理匹配任务的依据，请保持原样。
+
+若要固定到某个 release 而不是随 `main` 变动，把 URL 中的 `main` 换成 `v0.3.0`。更新：重新运行同一命令，`-OutFile` 与 `-o` 都会覆盖原文件。
+
+手动方式：打开 https://github.com/satriazoid/readmeskill/blob/main/SKILL.md，点击 Raw，另存为上述文件夹下的 `SKILL.md`。
+
+该技能无需脚本、无需依赖、无需运行 shell 命令。
 
 ## 1. 技能内容 (`SKILL.md`)
 
@@ -43,8 +87,9 @@
 |---|---|
 | 文件格式 | 单文件 SKILL.md，与 `antitextai` 同一模式 |
 | Frontmatter | `name`、`description`（**57 字符**，< 60）、`platforms` 齐全 |
-| Antitextai `verify --strict` | v0.1.0 与 v0.2.0 均为 **0 dirty** |
-| 大小 | 12,497 字节（v0.1.0）；13,462 字节（v0.2.0） |
+| Antitextai `verify --strict` | v0.1.0、v0.2.0、v0.3.0 均为 **0 dirty** |
+| 大小 | 12,497 字节（v0.1.0）；13,462 字节（v0.2.0）；14,306 字节（v0.3.0） |
+| Release 下载 | 用 `Invoke-WebRequest` 从 raw `main` 获取 `SKILL.md`，**v0.3.0，14,306 字节** |
 | 安装状态 | 已激活于 `~/.config/opencode/skills/readme-writing-capitalpluse/` |
 
 ## 目录结构

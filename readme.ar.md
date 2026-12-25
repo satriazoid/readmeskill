@@ -13,6 +13,49 @@
 | `readme.md` | نسخة README بالإنجليزية (الافتراضية) |
 | `readme.zh.md` و `readme.id.md` و `readme.ja.md` و `readme.fr.md` و `readme.ar.md` و `readme.ru.md` | هذا README بالصينية والإندونيسية واليابانية والفرنسية والعربية والروسية |
 
+## التثبيت
+
+المهارة ملف Markdown واحد. انسخ `SKILL.md` إلى مجلد المهارات الذي يفحصه وكيلك؛ ملفات `readme.*.md` مجرد توثيق ولا تُحمَّل أبدًا.
+
+| الوكيل | مجلد المهارات |
+|---|---|
+| Codex CLI و Cursor و Grok و OpenCode و pi و Antigravity (مشترك) | `~/.agents/skills/` |
+| Claude Code | `~/.claude/skills/` |
+| OpenCode (أصلي) | `~/.config/opencode/skills/` |
+| Codex (قديم) | `~/.codex/skills/` |
+
+Windows (PowerShell)، المجلد المشترك:
+
+```powershell
+$dir = "$env:USERPROFILE\.agents\skills\readme-writing-capitalpluse"
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md" -OutFile "$dir\SKILL.md"
+```
+
+لتطبيق Claude Code، استبدل `.agents` بـ `.claude`. لمجلد OpenCode الأصلي، استبدل `.agents\skills` بـ `.config\opencode\skills`.
+
+macOS / Linux:
+
+```bash
+mkdir -p ~/.agents/skills/readme-writing-capitalpluse
+curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
+  -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
+```
+
+على مستوى المشروع: ضع نفس الملف في `.agents/skills/readme-writing-capitalpluse/SKILL.md` في جذر المستودع؛ يقرأ Claude Code `.claude/skills/` هناك، ويقرأ Codex أيضًا `.codex/skills/`.
+
+الخطوات:
+
+1. نفِّذ الأمر المطابق لوكيلك ونظام تشغيلك.
+2. أعد تحميل الوكيل. يراقب Claude Code و OpenCode مجلد مهاراتهما ويلتقطانه؛ وقد يحتاج Codex و Cursor إلى إعادة تشغيل لإدراجه.
+3. تأكد أن الملف يبدأ بـ `name: readme-writing-capitalpluse`. `description` هو ما يطابق عليه الوكيل المهام، فاتركه دون تغيير.
+
+للتثبيت على release بدلًا من تتبع `main`، استبدل `main` في الرابط بـ `v0.3.0`. التحديث: أعد تشغيل نفس الأمر؛ يستبدل `-OutFile` و `-o` الملف الموجود.
+
+الطريقة اليدوية: افتح https://github.com/satriazoid/readmeskill/blob/main/SKILL.md، وانقر Raw، واحفظ الصفحة باسم `SKILL.md` في المجلد أعلاه.
+
+لا تحتاج المهارة إلى نصوص برمجية أو حزم أو أوامر shell.
+
 ## 1. محتوى المهارة (`SKILL.md`)
 
 تغطي هذه المهارة هيكلين لملف README:

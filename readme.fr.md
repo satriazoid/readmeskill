@@ -13,6 +13,49 @@
 | `readme.md` | README en anglais (par défaut) |
 | `readme.zh.md`, `readme.id.md`, `readme.ja.md`, `readme.fr.md`, `readme.ar.md`, `readme.ru.md` | Ce README en chinois, indonésien, japonais, français, arabe et russe |
 
+## Installation
+
+La compétence est un seul fichier Markdown. Copiez `SKILL.md` dans le dossier de compétences scanné par votre agent ; les fichiers `readme.*.md` ne servent que de documentation et ne sont jamais chargés.
+
+| Agent | Dossier de compétences |
+|---|---|
+| Codex CLI, Cursor, Grok, OpenCode, pi, Antigravity (partagé) | `~/.agents/skills/` |
+| Claude Code | `~/.claude/skills/` |
+| OpenCode (natif) | `~/.config/opencode/skills/` |
+| Codex (hérité) | `~/.codex/skills/` |
+
+Windows (PowerShell), dossier partagé :
+
+```powershell
+$dir = "$env:USERPROFILE\.agents\skills\readme-writing-capitalpluse"
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md" -OutFile "$dir\SKILL.md"
+```
+
+Pour Claude Code, remplacez `.agents` par `.claude`. Pour le dossier natif d'OpenCode, remplacez `.agents\skills` par `.config\opencode\skills`.
+
+macOS / Linux :
+
+```bash
+mkdir -p ~/.agents/skills/readme-writing-capitalpluse
+curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
+  -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
+```
+
+Portée projet : placez le même fichier dans `.agents/skills/readme-writing-capitalpluse/SKILL.md` à la racine du dépôt ; Claude Code y lit `.claude/skills/` et Codex lit aussi `.codex/skills/`.
+
+Étapes :
+
+1. Exécutez la commande correspondant à votre agent et à votre OS.
+2. Rechargez l'agent. Claude Code et OpenCode surveillent leur dossier de compétences et l'adoptent ; Codex et Cursor peuvent nécessiter un redémarrage pour le lister.
+3. Vérifiez que le fichier commence par `name: readme-writing-capitalpluse`. `description` est ce que l'agent utilise pour correspondre aux tâches, alors laissez-la intacte.
+
+Pour épingler une release au lieu de suivre `main`, remplacez `main` dans l'URL par `v0.3.0`. Mise à jour : relancez la même commande ; `-OutFile` et `-o` écrasent le fichier existant.
+
+Méthode manuelle : ouvrez https://github.com/satriazoid/readmeskill/blob/main/SKILL.md, cliquez sur Raw, puis enregistrez la page sous `SKILL.md` dans le dossier ci-dessus.
+
+La compétence ne requiert ni script, ni paquet, ni commande shell.
+
 ## 1. Contenu de la compétence (`SKILL.md`)
 
 Cette compétence couvre deux schémas de README :

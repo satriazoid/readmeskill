@@ -13,6 +13,49 @@
 | `readme.md` | README на английском (по умолчанию) |
 | `readme.zh.md`, `readme.id.md`, `readme.ja.md`, `readme.fr.md`, `readme.ar.md`, `readme.ru.md` | Этот README на китайском, индонезийском, японском, французском, арабском и русском |
 
+## Установка
+
+Навык - это один файл Markdown. Скопируйте `SKILL.md` в папку навыков, которую сканирует ваш агент; файлы `readme.*.md` - только документация и никогда не загружаются.
+
+| Агент | Папка навыков |
+|---|---|
+| Codex CLI, Cursor, Grok, OpenCode, pi, Antigravity (общая) | `~/.agents/skills/` |
+| Claude Code | `~/.claude/skills/` |
+| OpenCode (нативный) | `~/.config/opencode/skills/` |
+| Codex (устаревшая) | `~/.codex/skills/` |
+
+Windows (PowerShell), общая папка:
+
+```powershell
+$dir = "$env:USERPROFILE\.agents\skills\readme-writing-capitalpluse"
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md" -OutFile "$dir\SKILL.md"
+```
+
+Для Claude Code замените `.agents` на `.claude`. Для нативной папки OpenCode замените `.agents\skills` на `.config\opencode\skills`.
+
+macOS / Linux:
+
+```bash
+mkdir -p ~/.agents/skills/readme-writing-capitalpluse
+curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
+  -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
+```
+
+Уровень проекта: положите тот же файл в `.agents/skills/readme-writing-capitalpluse/SKILL.md` в корне репозитория; Claude Code читает там `.claude/skills/`, а Codex также читает `.codex/skills/`.
+
+Шаги:
+
+1. Выполните команду для вашего агента и ОС.
+2. Перезагрузите агента. Claude Code и OpenCode следят за своими папками навыков и подхватят файл; Codex и Cursor могут потребовать перезапуска, чтобы показать его.
+3. Убедитесь, что файл начинается с `name: readme-writing-capitalpluse`. `description` - то, по чему агент сопоставляет задачи, поэтому оставьте её без изменений.
+
+Чтобы зафиксировать release вместо следования за `main`, замените `main` в URL на `v0.3.0`. Обновление: снова выполните ту же команду; `-OutFile` и `-o` перезаписывают существующий файл.
+
+Ручной способ: откройте https://github.com/satriazoid/readmeskill/blob/main/SKILL.md, нажмите Raw и сохраните страницу как `SKILL.md` в папке выше.
+
+Навыку не нужны скрипты, пакеты или shell-команды.
+
 ## 1. Содержание навыка (`SKILL.md`)
 
 Навык охватывает две схемы README:

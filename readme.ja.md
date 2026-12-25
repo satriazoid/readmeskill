@@ -13,6 +13,49 @@
 | `readme.md` | 英語版 README（デフォルト） |
 | `readme.zh.md`、`readme.id.md`、`readme.ja.md`、`readme.fr.md`、`readme.ar.md`、`readme.ru.md` | この README の中国語版、インドネシア語版、日本語版、フランス語版、アラビア語版、ロシア語版 |
 
+## インストール
+
+スキルは 1 つの Markdown ファイルです。`SKILL.md` を、お使いのエージェントがスキャンするスキルフォルダにコピーします。`readme.*.md` はドキュメントであり、読み込まれることはありません。
+
+| エージェント | スキルフォルダ |
+|---|---|
+| Codex CLI、Cursor、Grok、OpenCode、pi、Antigravity（共有） | `~/.agents/skills/` |
+| Claude Code | `~/.claude/skills/` |
+| OpenCode（ネイティブ） | `~/.config/opencode/skills/` |
+| Codex（レガシー） | `~/.codex/skills/` |
+
+Windows（PowerShell）、共有フォルダ:
+
+```powershell
+$dir = "$env:USERPROFILE\.agents\skills\readme-writing-capitalpluse"
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md" -OutFile "$dir\SKILL.md"
+```
+
+Claude Code の場合は `.agents` を `.claude` に置き換えます。OpenCode のネイティブフォルダの場合は `.agents\skills` を `.config\opencode\skills` に置き換えます。
+
+macOS / Linux:
+
+```bash
+mkdir -p ~/.agents/skills/readme-writing-capitalpluse
+curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
+  -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
+```
+
+プロジェクトスコープ: リポジトリのルートの `.agents/skills/readme-writing-capitalpluse/SKILL.md` に同じファイルを置きます。Claude Code はそこでは `.claude/skills/` を読み、Codex も `.codex/skills/` を読みます。
+
+手順:
+
+1. お使いのエージェントと OS のコマンドを実行します。
+2. エージェントをリロードします。Claude Code と OpenCode はスキルフォルダを監視して読み込みますが、Codex と Cursor は一覧に出すために再起動が必要な場合があります。
+3. ファイルの先頭が `name: readme-writing-capitalpluse` であることを確認します。`description` はエージェントがタスクを照合する根拠なので、そのままにします。
+
+`main` を追わずに特定の release に固定する場合は、URL の `main` を `v0.3.0` に置き換えます。更新する場合は同じコマンドを再実行します。`-OutFile` と `-o` はどちらも既存ファイルを上書きします。
+
+手動の方法: https://github.com/satriazoid/readmeskill/blob/main/SKILL.md を開き、Raw をクリックして、上記のフォルダに `SKILL.md` として保存します。
+
+このスキルにスクリプト、パッケージ、シェルコマンドは不要です。
+
 ## 1. スキルの内容 (`SKILL.md`)
 
 このスキルは 2 種類の README 構成を扱います。

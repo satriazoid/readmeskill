@@ -13,6 +13,49 @@
 | `readme.md` | README bahasa Inggris (default) |
 | `readme.zh.md`, `readme.id.md`, `readme.ja.md`, `readme.fr.md`, `readme.ar.md`, `readme.ru.md` | README ini dalam bahasa Mandarin, Indonesia, Jepang, Prancis, Arab, Rusia |
 
+## Pemasangan
+
+Skill ini adalah satu file Markdown. Salin `SKILL.md` ke folder skill yang dipindai agen Anda; file `readme.*.md` hanya dokumentasi dan tidak pernah dimuat.
+
+| Agen | Folder skill |
+|---|---|
+| Codex CLI, Cursor, Grok, OpenCode, pi, Antigravity (berbagi) | `~/.agents/skills/` |
+| Claude Code | `~/.claude/skills/` |
+| OpenCode (asli) | `~/.config/opencode/skills/` |
+| Codex (lama) | `~/.codex/skills/` |
+
+Windows (PowerShell), folder bersama:
+
+```powershell
+$dir = "$env:USERPROFILE\.agents\skills\readme-writing-capitalpluse"
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md" -OutFile "$dir\SKILL.md"
+```
+
+Untuk Claude Code, ganti `.agents` dengan `.claude`. Untuk folder asli OpenCode, ganti `.agents\skills` dengan `.config\opencode\skills`.
+
+macOS / Linux:
+
+```bash
+mkdir -p ~/.agents/skills/readme-writing-capitalpluse
+curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
+  -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
+```
+
+Tingkat proyek: taruh file yang sama di `.agents/skills/readme-writing-capitalpluse/SKILL.md` di akar repo; Claude Code membaca `.claude/skills/` di sana, dan Codex juga membaca `.codex/skills/`.
+
+Langkah:
+
+1. Jalankan perintah sesuai agen dan OS Anda.
+2. Muat ulang agen. Claude Code dan OpenCode memantau folder skill dan langsung membacanya; Codex dan Cursor mungkin perlu restart agar terdaftar.
+3. Pastikan file diawali `name: readme-writing-capitalpluse`. `description` adalah dasar agen mencocokkan tugas, jadi biarkan apa adanya.
+
+Untuk mengunci ke release tertentu alih-alih mengikuti `main`, ganti `main` pada URL dengan `v0.3.0`. Memperbarui: jalankan perintah yang sama lagi; `-OutFile` dan `-o` menimpa file lama.
+
+Cara manual: buka https://github.com/satriazoid/readmeskill/blob/main/SKILL.md, klik Raw, lalu simpan sebagai `SKILL.md` di folder di atas.
+
+Skill ini tidak butuh skrip, paket, atau perintah shell apa pun.
+
 ## 1. Isi Skill (`SKILL.md`)
 
 Skill ini mencakup dua skema README:

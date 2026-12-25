@@ -1,10 +1,11 @@
 ---
 name: readme-writing-capitalpluse
-description: Write README.md following the CapitalPulse portal schema.
-version: 0.3.0
+description: Write README.md in portal and sub-project layouts with an Actual Results table.
+version: 0.4.0
 author: Satria Alfa, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
+compatibility: opencode, claude-code, codex, cursor, grok, pi, antigravity
 metadata:
   hermes:
     tags: [readme, documentation, writing, schema]
@@ -27,6 +28,58 @@ Default language is English, with English technical terms kept as-is (EDA,
 GARCH, walk-forward, silhouette, etc.). Section labels stay in English exactly as
 in the source: `Project`, `Actual Results`, `Quick Start`, `Prerequisites`,
 `Execution`, `Folder Structure`, `Notes`, `Author`.
+
+## Installing
+
+The skill is one Markdown file. Copy `SKILL.md` into the skills folder your agent
+scans; the `readme.*.md` files are documentation and are never loaded.
+
+| Agent | Skills folder |
+|---|---|
+| Codex CLI, Cursor, Grok, OpenCode, pi, Antigravity (shared) | `~/.agents/skills/` |
+| Claude Code | `~/.claude/skills/` |
+| OpenCode (native) | `~/.config/opencode/skills/` |
+| Codex (legacy) | `~/.codex/skills/` |
+
+Windows (PowerShell), shared folder:
+
+```powershell
+$dir = "$env:USERPROFILE\.agents\skills\readme-writing-capitalpluse"
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md" -OutFile "$dir\SKILL.md"
+```
+
+For Claude Code, replace `.agents` with `.claude`. For OpenCode's native folder,
+replace `.agents\skills` with `.config\opencode\skills`.
+
+macOS / Linux:
+
+```bash
+mkdir -p ~/.agents/skills/readme-writing-capitalpluse
+curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
+  -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
+```
+
+Project scope: put the same file at `.agents/skills/readme-writing-capitalpluse/SKILL.md`
+in the repo root; Claude Code reads `.claude/skills/` there instead, and Codex also
+reads `.codex/skills/`.
+
+Steps:
+
+1. Run the command for your agent and OS.
+2. Reload the agent. Claude Code and OpenCode watch their skill folders and pick the
+   file up; Codex and Cursor may need a restart to list it.
+3. Check the file starts with `name: readme-writing-capitalpluse`. `description` is
+   what the agent matches tasks against, so leave it intact.
+
+To pin a release instead of the moving `main` branch, replace `main` in the URL with
+`v0.3.0`. To update, run the same command again: `-OutFile` and `-o` overwrite the
+existing file.
+
+Manual fallback: open https://github.com/satriazoid/readmeskill/blob/main/SKILL.md,
+click Raw, and save the page as `SKILL.md` in the folder above.
+
+The skill needs no scripts, no packages and no shell commands of its own.
 
 ## Languages
 
