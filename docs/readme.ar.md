@@ -4,6 +4,7 @@
 
 [![Format](https://img.shields.io/badge/Format-SKILL.md-blue.svg)](https://code.claude.com/docs/en/skills)
 [![Agent](https://img.shields.io/badge/Agent-Codex,_Cursor,_Grok,_OpenCode,_pi,_Antigravity,_Claude_Code-green.svg)](https://github.com/satriazoid/readmeskill#installation)
+[![Release](https://img.shields.io/badge/Release-v0.5.0-blue.svg)](https://github.com/satriazoid/readmeskill/releases)
 
 [English](../readme.md) · [中文](readme.zh.md) · [Bahasa Indonesia](readme.id.md) · [日本語](readme.ja.md) · [Français](readme.fr.md) · **العربية** · [Русский](readme.ru.md)
 
@@ -62,7 +63,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 2. أعد تحميل الوكيل. يراقب Claude Code و OpenCode مجلد مهاراتهما ويلتقطانه؛ وقد يحتاج Codex و Cursor إلى إعادة تشغيل لإدراجه.
 3. تأكد أن الملف يبدأ بـ `name: readme-writing-capitalpluse`. `description` هو ما يطابق عليه الوكيل المهام، فاتركه دون تغيير.
 
-للتثبيت على release بدلًا من تتبع `main`، استبدل `main` في الرابط بـ `v0.4.1`. التحديث: أعد تشغيل نفس الأمر؛ يستبدل `-OutFile` و `-o` الملف الموجود.
+للتثبيت على release بدلًا من تتبع `main`، استبدل `main` في الرابط بأحدث tag وهو `v0.4.1`؛ `v0.5.0` موجود حاليًا على `main` فقط ويعيد 404 حتى يُدفع الـtag. التحديث: أعد تشغيل نفس الأمر؛ يستبدل `-OutFile` و `-o` الملف الموجود.
 
 الطريقة اليدوية: افتح https://github.com/satriazoid/readmeskill/blob/main/SKILL.md، وانقر Raw، واحفظ الصفحة باسم `SKILL.md` في المجلد أعلاه.
 
@@ -75,7 +76,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | النوع | الموضع | الخصائص |
 |---|---|---|
 | Type 1 (بوابة) | `readme.md` في الجذر | جدول `## Project` للمجلدات، `## N.` لكل مشروع فرعي، `### N.1 Actual Results`، إحالة إلى README الداخلي، `**Tools**` |
-| Type 2 (مشروع فرعي) | readme كل مجلد | `## Notebook`/`## File`، `Alur analisis:`، أقسام `###` التفصيلية، `## N. Actual Results`، Dependencies |
+| Type 2 (مشروع فرعي) | readme كل مجلد | `## Files`، أقسام `###` التفصيلية، `## N. Actual Results`، Dependencies |
 
 الأقسام المتوفرة:
 
@@ -97,10 +98,12 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | البند | القيمة |
 |---|---|
 | صيغة الملف | SKILL.md واحد، بنفس نمط `antitextai` |
-| Frontmatter | `name` و `description` (**57 حرفا**، أقل من 60) و `platforms` كامل |
-| Antitextai `verify --strict` | **0 dirty** في v0.1.0 و v0.2.0 |
-| الحجم | 12,497 بايت (v0.1.0)؛ 13,462 بايت (v0.2.0) |
-| حالة التثبيت | مفعّلة في `~/.config/opencode/skills/readme-writing-capitalpluse/` |
+| Frontmatter | `name` و `description` (**79 حرفا**) و `platforms` كامل |
+| Antitextai `verify --strict` | غير مُتحقق منه في هذه الجلسة (الأمر لم يُنفَّذ) |
+| الحجم | **22,835 بايت** (`SKILL.md`، v0.5.0)؛ `readme.md` **6,263 بايت** قبل إعادة الكتابة |
+| Tag الإصدار | `git tag` المحلي فارغ؛ على remote يوجد فقط **v0.4.0** و **v0.4.1** - لا يوجد tag لـ **v0.5.0**، فلا تنزيل مثبَّت لهذه النسخة |
+| Docs | 6 نسخ تحت `docs/`، جميع أهداف محوّل اللغة موجودة |
+| حالة التثبيت | مفعّلة في `~/.claude/skills/readme-writing-capitalpluse/` و `~/.config/opencode/skills/readme-writing-capitalpluse/` |
 
 ## هيكل المجلد
 
@@ -109,12 +112,12 @@ readmeskill/
 ├── SKILL.md
 ├── readme.md
 └── docs/
-    ├── docs/readme.zh.md
-    ├── docs/readme.id.md
-    ├── docs/readme.ja.md
-    ├── docs/readme.fr.md
-    ├── docs/readme.ar.md
-    └── docs/readme.ru.md
+    ├── readme.zh.md
+    ├── readme.id.md
+    ├── readme.ja.md
+    ├── readme.fr.md
+    ├── readme.ar.md
+    └── readme.ru.md
 ```
 
 ## ملاحظات

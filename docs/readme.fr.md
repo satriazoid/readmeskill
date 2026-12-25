@@ -4,6 +4,7 @@
 
 [![Format](https://img.shields.io/badge/Format-SKILL.md-blue.svg)](https://code.claude.com/docs/en/skills)
 [![Agent](https://img.shields.io/badge/Agent-Codex,_Cursor,_Grok,_OpenCode,_pi,_Antigravity,_Claude_Code-green.svg)](https://github.com/satriazoid/readmeskill#installation)
+[![Release](https://img.shields.io/badge/Release-v0.5.0-blue.svg)](https://github.com/satriazoid/readmeskill/releases)
 
 [English](../readme.md) · [中文](readme.zh.md) · [Bahasa Indonesia](readme.id.md) · [日本語](readme.ja.md) · **Français** · [العربية](readme.ar.md) · [Русский](readme.ru.md)
 
@@ -62,7 +63,7 @@ Portée projet : placez le même fichier dans `.agents/skills/readme-writing-cap
 2. Rechargez l'agent. Claude Code et OpenCode surveillent leur dossier de compétences et l'adoptent ; Codex et Cursor peuvent nécessiter un redémarrage pour le lister.
 3. Vérifiez que le fichier commence par `name: readme-writing-capitalpluse`. `description` est ce que l'agent utilise pour correspondre aux tâches, alors laissez-la intacte.
 
-Pour épingler une release au lieu de suivre `main`, remplacez `main` dans l'URL par `v0.4.1`. Mise à jour : relancez la même commande ; `-OutFile` et `-o` écrasent le fichier existant.
+Pour épingler une release au lieu de suivre `main`, remplacez `main` dans l'URL par le dernier tag `v0.4.1` ; `v0.5.0` n'existe pour l'instant que sur `main` et renvoie 404 tant que le tag n'est pas poussé. Mise à jour : relancez la même commande ; `-OutFile` et `-o` écrasent le fichier existant.
 
 Méthode manuelle : ouvrez https://github.com/satriazoid/readmeskill/blob/main/SKILL.md, cliquez sur Raw, puis enregistrez la page sous `SKILL.md` dans le dossier ci-dessus.
 
@@ -75,7 +76,7 @@ Cette compétence couvre deux schémas de README :
 | Type | Emplacement | Caractéristiques |
 |---|---|---|
 | Type 1 (portail) | `readme.md` à la racine | tableau `## Project` des dossiers, `## N.` par sous-projet, `### N.1 Actual Results`, renvoi vers le README imbriqué, `**Tools**` |
-| Type 2 (sous-projet) | le readme de chaque dossier | `## Notebook`/`## File`, `Alur analisis:`, sections `###` détaillées, `## N. Actual Results`, Dependencies |
+| Type 2 (sous-projet) | le readme de chaque dossier | `## Files`, sections `###` détaillées, `## N. Actual Results`, Dependencies |
 
 Sections fournies :
 
@@ -97,10 +98,12 @@ Vérifications réelles sur `SKILL.md` (pas des placeholders) :
 | Élément | Valeur |
 |---|---|
 | Format du fichier | SKILL.md unique, même modèle que `antitextai` |
-| Frontmatter | `name`, `description` (**57 caractères**, < 60), `platforms` complet |
-| Antitextai `verify --strict` | **0 dirty** pour v0.1.0 et v0.2.0 |
-| Taille | 12 497 octets (v0.1.0) ; 13 462 octets (v0.2.0) |
-| État d'installation | actif dans `~/.config/opencode/skills/readme-writing-capitalpluse/` |
+| Frontmatter | `name`, `description` (**79 caractères**), `platforms` complet |
+| Antitextai `verify --strict` | non vérifié dans cette session (commande non exécutée) |
+| Taille | **22 835 octets** (`SKILL.md`, v0.5.0) ; `readme.md` **6 263 octets** avant réécriture |
+| Tag de release | `git tag` local vide ; le remote n'a que **v0.4.0** et **v0.4.1** - pas de tag **v0.5.0**, donc aucun téléchargement épinglé pour cette version |
+| État d'installation | actif dans `~/.claude/skills/readme-writing-capitalpluse/` et `~/.config/opencode/skills/readme-writing-capitalpluse/` |
+| Docs | 6 variantes sous `docs/`, toutes les cibles du sélecteur de langue existent |
 
 ## Arborescence
 
@@ -109,12 +112,12 @@ readmeskill/
 ├── SKILL.md
 ├── readme.md
 └── docs/
-    ├── docs/readme.zh.md
-    ├── docs/readme.id.md
-    ├── docs/readme.ja.md
-    ├── docs/readme.fr.md
-    ├── docs/readme.ar.md
-    └── docs/readme.ru.md
+    ├── readme.zh.md
+    ├── readme.id.md
+    ├── readme.ja.md
+    ├── readme.fr.md
+    ├── readme.ar.md
+    └── readme.ru.md
 ```
 
 ## Remarques

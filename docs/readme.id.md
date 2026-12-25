@@ -4,6 +4,7 @@
 
 [![Format](https://img.shields.io/badge/Format-SKILL.md-blue.svg)](https://code.claude.com/docs/en/skills)
 [![Agent](https://img.shields.io/badge/Agent-Codex,_Cursor,_Grok,_OpenCode,_pi,_Antigravity,_Claude_Code-green.svg)](https://github.com/satriazoid/readmeskill#installation)
+[![Release](https://img.shields.io/badge/Release-v0.5.0-blue.svg)](https://github.com/satriazoid/readmeskill/releases)
 
 [English](../readme.md) · [中文](readme.zh.md) · **Bahasa Indonesia** · [日本語](readme.ja.md) · [Français](readme.fr.md) · [العربية](readme.ar.md) · [Русский](readme.ru.md)
 
@@ -63,7 +64,7 @@ Langkah:
 2. Muat ulang agen. Claude Code dan OpenCode memantau folder skill dan langsung membacanya; Codex dan Cursor mungkin perlu restart agar terdaftar.
 3. Pastikan file diawali `name: readme-writing-capitalpluse`. `description` adalah dasar agen mencocokkan tugas, jadi biarkan apa adanya.
 
-Untuk mengunci ke release tertentu alih-alih mengikuti `main`, ganti `main` pada URL dengan `v0.4.1`. Memperbarui: jalankan perintah yang sama lagi; `-OutFile` dan `-o` menimpa file lama.
+Untuk mengunci ke release tertentu alih-alih mengikuti `main`, ganti `main` pada URL dengan tag terbaru `v0.4.1`; `v0.5.0` saat ini hanya ada di `main` dan mengembalikan 404 sampai tag-nya didorong. Memperbarui: jalankan perintah yang sama lagi; `-OutFile` dan `-o` menimpa file lama.
 
 Cara manual: buka https://github.com/satriazoid/readmeskill/blob/main/SKILL.md, klik Raw, lalu simpan sebagai `SKILL.md` di folder di atas.
 
@@ -76,7 +77,7 @@ Skill ini mencakup dua skema README:
 | Tipe | Dipakai di | Ciri utama |
 |---|---|---|
 | Type 1 (portal) | `readme.md` root | `## Project` tabel folder, `## N.` per sub-proyek, `### N.1 Hasil Eksekusi Aktual`, pointer, `**Tools**` |
-| Type 2 (sub-proyek) | readme tiap folder | `## Notebook`/`## File`, `Alur analisis:`, `###` deep-dive, `## N. Hasil Eksekusi Aktual`, Dependencies |
+| Type 2 (sub-proyek) | readme tiap folder | `## Files`, `Alur analisis:`, `###` deep-dive, `## N. Hasil Eksekusi Aktual`, Dependencies |
 
 Bagian yang disediakan:
 
@@ -98,10 +99,12 @@ Pengecekan nyata atas `SKILL.md` (bukan placeholder):
 | Item | Nilai |
 |---|---|
 | Format file | SKILL.md tunggal, pola sama dengan `antitextai` |
-| Frontmatter | `name`, `description` (**57 char**, < 60), `platforms` lengkap |
-| Antitextai `verify --strict` | **0 dirty** pada v0.1.0 dan v0.2.0 |
-| Ukuran | 12,497 byte (v0.1.0); 13,462 byte (v0.2.0) |
-| Status pasang | aktif di `~/.config/opencode/skills/readme-writing-capitalpluse/` |
+| Frontmatter | `name`, `description` (**79 char**), `platforms` lengkap |
+| Antitextai `verify --strict` | tidak diverifikasi di sesi ini (perintah tidak dijalankan) |
+| Ukuran | **22.835 byte** (`SKILL.md`, v0.5.0); `readme.md` **6.263 byte** sebelum penulisan ulang |
+| Tag rilis | `git tag` lokal kosong; remote hanya punya **v0.4.0**, **v0.4.1** - tidak ada tag **v0.5.0**, jadi tidak ada unduhan yang dipatok untuk versi ini |
+| Status pasang | aktif di `~/.claude/skills/readme-writing-capitalpluse/` dan `~/.config/opencode/skills/readme-writing-capitalpluse/` |
+| Docs | 6 varian di bawah `docs/`, semua target pengalih bahasa ada |
 
 ## Struktur Folder
 
@@ -110,12 +113,12 @@ readmeskill/
 ├── SKILL.md
 ├── readme.md
 └── docs/
-    ├── docs/readme.zh.md
-    ├── docs/readme.id.md
-    ├── docs/readme.ja.md
-    ├── docs/readme.fr.md
-    ├── docs/readme.ar.md
-    └── docs/readme.ru.md
+    ├── readme.zh.md
+    ├── readme.id.md
+    ├── readme.ja.md
+    ├── readme.fr.md
+    ├── readme.ar.md
+    └── readme.ru.md
 ```
 
 ## Catatan

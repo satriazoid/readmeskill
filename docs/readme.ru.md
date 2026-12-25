@@ -4,6 +4,7 @@
 
 [![Format](https://img.shields.io/badge/Format-SKILL.md-blue.svg)](https://code.claude.com/docs/en/skills)
 [![Agent](https://img.shields.io/badge/Agent-Codex,_Cursor,_Grok,_OpenCode,_pi,_Antigravity,_Claude_Code-green.svg)](https://github.com/satriazoid/readmeskill#installation)
+[![Release](https://img.shields.io/badge/Release-v0.5.0-blue.svg)](https://github.com/satriazoid/readmeskill/releases)
 
 [English](../readme.md) · [中文](readme.zh.md) · [Bahasa Indonesia](readme.id.md) · [日本語](readme.ja.md) · [Français](readme.fr.md) · [العربية](readme.ar.md) · **Русский**
 
@@ -62,7 +63,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 2. Перезагрузите агента. Claude Code и OpenCode следят за своими папками навыков и подхватят файл; Codex и Cursor могут потребовать перезапуска, чтобы показать его.
 3. Убедитесь, что файл начинается с `name: readme-writing-capitalpluse`. `description` - то, по чему агент сопоставляет задачи, поэтому оставьте её без изменений.
 
-Чтобы зафиксировать release вместо следования за `main`, замените `main` в URL на `v0.4.1`. Обновление: снова выполните ту же команду; `-OutFile` и `-o` перезаписывают существующий файл.
+Чтобы зафиксировать release вместо следования за `main`, замените `main` в URL на последний тег `v0.4.1`; `v0.5.0` пока есть только на `main` и отдаёт 404, пока тег не запушен. Обновление: снова выполните ту же команду; `-OutFile` и `-o` перезаписывают существующий файл.
 
 Ручной способ: откройте https://github.com/satriazoid/readmeskill/blob/main/SKILL.md, нажмите Raw и сохраните страницу как `SKILL.md` в папке выше.
 
@@ -75,7 +76,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | Тип | Где применяется | Ключевые признаки |
 |---|---|---|
 | Type 1 (портал) | `readme.md` в корне | таблица `## Project` с папками, `## N.` на каждый подпроект, `### N.1 Actual Results`, ссылка на вложенный README, `**Tools**` |
-| Type 2 (подпроект) | readme в каждой папке | `## Notebook`/`## File`, `Alur analisis:`, разделы `###` с деталями, `## N. Actual Results`, Dependencies |
+| Type 2 (подпроект) | readme в каждой папке | `## Files`, разделы `###` с деталями, `## N. Actual Results`, Dependencies |
 
 Разделы навыка:
 
@@ -97,10 +98,12 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | Пункт | Значение |
 |---|---|
 | Формат файла | один SKILL.md, тот же приём, что и у `antitextai` |
-| Frontmatter | `name`, `description` (**57 символов**, меньше 60), `platforms` полностью |
-| Antitextai `verify --strict` | **0 dirty** для v0.1.0 и v0.2.0 |
-| Размер | 12 497 байт (v0.1.0); 13 462 байта (v0.2.0) |
-| Статус установки | активен в `~/.config/opencode/skills/readme-writing-capitalpluse/` |
+| Frontmatter | `name`, `description` (**79 символов**), `platforms` полностью |
+| Antitextai `verify --strict` | не проверено в этой сессии (команда не выполнялась) |
+| Размер | **22 835 байт** (`SKILL.md`, v0.5.0); `readme.md` **6 263 байта** до переписи |
+| Тег релиза | локальный `git tag` пуст; на remote только **v0.4.0** и **v0.4.1** - тега **v0.5.0** нет, фиксированной загрузки для этой версии нет |
+| Docs | 6 вариантов в `docs/`, все цели переключателя языка существуют |
+| Статус установки | активен в `~/.claude/skills/readme-writing-capitalpluse/` и `~/.config/opencode/skills/readme-writing-capitalpluse/` |
 
 ## Структура папок
 
@@ -109,12 +112,12 @@ readmeskill/
 ├── SKILL.md
 ├── readme.md
 └── docs/
-    ├── docs/readme.zh.md
-    ├── docs/readme.id.md
-    ├── docs/readme.ja.md
-    ├── docs/readme.fr.md
-    ├── docs/readme.ar.md
-    └── docs/readme.ru.md
+    ├── readme.zh.md
+    ├── readme.id.md
+    ├── readme.ja.md
+    ├── readme.fr.md
+    ├── readme.ar.md
+    └── readme.ru.md
 ```
 
 ## Примечания

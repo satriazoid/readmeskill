@@ -4,7 +4,7 @@
 
 [![Format](https://img.shields.io/badge/Format-SKILL.md-blue.svg)](https://code.claude.com/docs/en/skills)
 [![Agent](https://img.shields.io/badge/Agent-Codex,_Cursor,_Grok,_OpenCode,_pi,_Antigravity,_Claude_Code-green.svg)](https://github.com/satriazoid/readmeskill#installation)
-[![Release](https://img.shields.io/badge/Release-v0.4.1-blue.svg)](https://github.com/satriazoid/readmeskill/releases)
+[![Release](https://img.shields.io/badge/Release-v0.5.0-blue.svg)](https://github.com/satriazoid/readmeskill/releases)
 
 [English](../readme.md) · **中文** · [Bahasa Indonesia](readme.id.md) · [日本語](readme.ja.md) · [Français](readme.fr.md) · [العربية](readme.ar.md) · [Русский](readme.ru.md)
 
@@ -65,7 +65,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 2. 重载代理。Claude Code 和 OpenCode 会监视技能文件夹并自动读取；Codex 和 Cursor 可能需要重启才能列出。
 3. 确认文件开头为 `name: readme-writing-capitalpluse`。`description` 是代理匹配任务的依据，请保持原样。
 
-若要固定到某个 release 而不是随 `main` 变动，把 URL 中的 `main` 换成 `v0.4.1`。更新：重新运行同一命令，`-OutFile` 与 `-o` 都会覆盖原文件。
+若要固定到某个 release 而不是随 `main` 变动，把 URL 中的 `main` 换成最新标签 `v0.4.1`；`v0.5.0` 目前只在 `main` 上，打标签之前会返回 404。更新：重新运行同一命令，`-OutFile` 与 `-o` 都会覆盖原文件。
 
 手动方式：打开 https://github.com/satriazoid/readmeskill/blob/main/SKILL.md，点击 Raw，另存为上述文件夹下的 `SKILL.md`。
 
@@ -78,7 +78,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | 类型 | 位置 | 主要特征 |
 |---|---|---|
 | Type 1（portal） | 根目录 `readme.md` | `## Project` 文件夹表，`## N.` 每个子项目，`### N.1 Actual Results`，嵌套指引，`**Tools**` |
-| Type 2（子项目） | 各文件夹的 readme | `## Notebook`/`## File`，`Alur analisis:`，`###` 深入小节，`## N. Actual Results`，Dependencies |
+| Type 2（子项目） | 各文件夹的 readme | `## Files`，`###` 深入小节，`## N. Actual Results`，Dependencies |
 
 包含的部分：
 
@@ -100,11 +100,12 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | 项目 | 数值 |
 |---|---|
 | 文件格式 | 单文件 SKILL.md，与 `antitextai` 同一模式 |
-| Frontmatter | `name`、`description`（**57 字符**，< 60）、`platforms` 齐全 |
-| Antitextai `verify --strict` | v0.1.0、v0.2.0、v0.4.1 均为 **0 dirty** |
-| 大小 | 12,497 字节（v0.1.0）；13,462 字节（v0.2.0）；14,306 字节（v0.4.1） |
-| Release 下载 | 用 `Invoke-WebRequest` 从 raw `main` 获取 `SKILL.md`，**v0.4.1，14,306 字节** |
-| 安装状态 | 已激活于 `~/.config/opencode/skills/readme-writing-capitalpluse/` |
+| Frontmatter | `name`、`description`（**79 字符**）、`platforms` 齐全 |
+| Antitextai `verify --strict` | 本会话中未验证（命令未运行） |
+| 大小 | **22,835 字节**（`SKILL.md`，v0.5.0）；`readme.md` 重写前 **6,263 字节** |
+| Release 标签 | 本地 `git tag` 为空；远端仅有 **v0.4.0**、**v0.4.1** - 没有 **v0.5.0** 标签，因此该版本没有可固定的下载 |
+| 安装状态 | 已激活于 `~/.claude/skills/readme-writing-capitalpluse/` 和 `~/.config/opencode/skills/readme-writing-capitalpluse/` |
+| Docs | `docs/` 下有 6 个变体，语言切换器中的所有目标均存在 |
 
 ## 目录结构
 
@@ -113,12 +114,12 @@ readmeskill/
 ├── SKILL.md
 ├── readme.md
 └── docs/
-    ├── docs/readme.zh.md
-    ├── docs/readme.id.md
-    ├── docs/readme.ja.md
-    ├── docs/readme.fr.md
-    ├── docs/readme.ar.md
-    └── docs/readme.ru.md
+    ├── readme.zh.md
+    ├── readme.id.md
+    ├── readme.ja.md
+    ├── readme.fr.md
+    ├── readme.ar.md
+    └── readme.ru.md
 ```
 
 ## 说明

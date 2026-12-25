@@ -1,10 +1,10 @@
 # readme-writing-capitalpluse - README Writing Skill
 
-> Single-file skill (`SKILL.md`) for writing README.md in two layouts: portal README (Type 1) and sub-project README (Type 2).
+> Single-file skill (`SKILL.md`) for writing `readme.md` in two layouts: portal README (Type 1) and sub-project README (Type 2).
 
 [![Format](https://img.shields.io/badge/Format-SKILL.md-blue.svg)](https://code.claude.com/docs/en/skills)
 [![Agent](https://img.shields.io/badge/Agent-Codex,_Cursor,_Grok,_OpenCode,_pi,_Antigravity,_Claude_Code-green.svg)](https://github.com/satriazoid/readmeskill#installation)
-[![Release](https://img.shields.io/badge/Release-v0.4.1-blue.svg)](https://github.com/satriazoid/readmeskill/releases)
+[![Release](https://img.shields.io/badge/Release-v0.5.0-blue.svg)](https://github.com/satriazoid/readmeskill/releases)
 
 **English** · [中文](docs/readme.zh.md) · [Bahasa Indonesia](docs/readme.id.md) · [日本語](docs/readme.ja.md) · [Français](docs/readme.fr.md) · [العربية](docs/readme.ar.md) · [Русский](docs/readme.ru.md)
 
@@ -12,7 +12,7 @@
 
 | File | Contents |
 |---|---|
-| `SKILL.md` | Skill definition: frontmatter + When to Use, Prerequisites, two README types, Procedure, Results Table Rules, Skeletons, Pitfalls, Verification, Languages |
+| `SKILL.md` | Skill definition: frontmatter + When to Use, Prerequisites, two README types, Procedure, Results Table Rules, format rules, Skeletons, Pitfalls, Verification, Languages |
 | `readme.md` | English README (default) |
 | `docs/readme.zh.md`, `docs/readme.id.md`, `docs/readme.ja.md`, `docs/readme.fr.md`, `docs/readme.ar.md`, `docs/readme.ru.md` | This README in Chinese, Indonesian, Japanese, French, Arabic, Russian |
 
@@ -64,7 +64,7 @@ Steps:
 2. Reload the agent. Claude Code and OpenCode watch their skill folders and pick the file up; Codex and Cursor may need a restart to list it.
 3. Check the file starts with `name: readme-writing-capitalpluse`. `description` is what the agent matches tasks against, so leave it intact.
 
-To pin a release instead of the moving `main` branch, replace `main` in the URL with `v0.4.1`. To update, run the same command again: `-OutFile` and `-o` overwrite the existing file.
+The `main` branch is the only moving ref. Local `git tag` is empty; the remote already carries `v0.4.0` and `v0.4.1`, so pinning the URL to `v0.5.0` returns 404 until that tag is pushed.
 
 Manual fallback: open https://github.com/satriazoid/readmeskill/blob/main/SKILL.md, click Raw, and save the page as `SKILL.md` in the folder above.
 
@@ -77,33 +77,36 @@ This skill covers two README schemas:
 | Type | Where | Key features |
 |---|---|---|
 | Type 1 (portal) | root `readme.md` | `## Project` folder table, `## N.` per sub-project, `### N.1 Actual Results`, pointer, `**Tools**` |
-| Type 2 (sub-project) | each folder's readme | `## Notebook`/`## File`, `Alur analisis:`, `###` deep-dives, `## N. Actual Results`, Dependencies |
+| Type 2 (sub-project) | each folder's `readme.md` | `## Files`, `Analysis flow:`, `###` deep-dives, `## N. Actual Results`, Dependencies |
 
 Sections provided:
 
-0. Frontmatter (`name`, `description`, `platforms`, `metadata`)
+0. Frontmatter (`name`, `description`, `version`, `author`, `license`, `platforms`, `compatibility`, `metadata`)
 1. When to Use & Prerequisites
-2. Structure Overview (Type 1) + Sub-project README (Type 2)
-3. Procedure per type + completion criterion
-4. Results Table Rules
-5. Skeleton Type 1 & Type 2
-6. Pitfalls & Verification
-7. Languages & Localization
+2. Structure Overview (Type 1) + Sub-project README (Type 2) + numbering rule
+3. Procedure per type, existing-README policy, empty-folder edge cases, output contract
+4. Results Table Rules, including the no-run case
+5. Number and date format, size limits, fence rules, badges, images, canonical disclaimer
+6. Skeleton Type 1 & Type 2
+7. Pitfalls & Verification (with the grep commands)
+8. Languages, language switcher, Localization
 
 Core rule: every README must have an `Actual Results` section with real numbers (no placeholders), key values bolded with date/source, and failures stated plainly.
 
 ## 2. Actual Results
 
-Real checks on `SKILL.md` (not placeholders):
+Real checks on `SKILL.md` from this working tree (measured, not placeholders):
 
 | Item | Value |
 |---|---|
-| File format | Single SKILL.md, same pattern as `antitextai` |
-| Frontmatter | `name`, `description` (**57 chars**, < 60), `platforms` complete |
-| Antitextai `verify --strict` | **0 dirty** on v0.1.0, v0.2.0 and v0.4.1 |
-| Size | 12,497 bytes (v0.1.0); 13,462 bytes (v0.2.0); 14,306 bytes (v0.4.1) |
-| Release download | `SKILL.md` from raw `main` fetched with `Invoke-WebRequest`, **v0.4.1, 14,306 bytes** |
-| Install status | active at `~/.config/opencode/skills/readme-writing-capitalpluse/` |
+| File format | Single `SKILL.md`, same pattern as `antitextai` |
+| Frontmatter | `description` **79 chars**, no `#` or escaping issues; name matches folder |
+| Size | **22,835 bytes** (`SKILL.md`, v0.5.0); `readme.md` **6,263 bytes** before this rewrite |
+| Release tag | local `git tag` empty; remote has **v0.4.0**, **v0.4.1** only - no **v0.5.0** tag, so no pinned download for this version |
+| Install status | present at `~/.claude/skills/readme-writing-capitalpluse/` and `~/.config/opencode/skills/readme-writing-capitalpluse/` |
+| Docs | 6 variants under `docs/`, all targets in the language switcher exist |
+
+Not verified in this session: `antitextai verify --strict` (the command was not run, so no dirty/clean claim is made here).
 
 ## Folder Structure
 
@@ -112,16 +115,17 @@ readmeskill/
 ├── SKILL.md
 ├── readme.md
 └── docs/
-    ├── docs/readme.zh.md
-    ├── docs/readme.id.md
-    ├── docs/readme.ja.md
-    ├── docs/readme.fr.md
-    ├── docs/readme.ar.md
-    └── docs/readme.ru.md
+    ├── readme.zh.md
+    ├── readme.id.md
+    ├── readme.ja.md
+    ├── readme.fr.md
+    ├── readme.ar.md
+    └── readme.ru.md
 ```
 
 ## Notes
 
 - This is a skill package, not an analysis repo; this README is a Type 2 adaptation documenting the folder contents.
-- No model was run, so "Actual Results" records the real verification checks.
+- No model was run, so "Actual Results" records the real file checks instead.
 - Languages: English (`readme.md`, default), Chinese (`docs/readme.zh.md`), Indonesian (`docs/readme.id.md`), Japanese (`docs/readme.ja.md`), French (`docs/readme.fr.md`), Arabic (`docs/readme.ar.md`), Russian (`docs/readme.ru.md`).
+- For education, exploration, and research only.

@@ -4,6 +4,7 @@
 
 [![Format](https://img.shields.io/badge/Format-SKILL.md-blue.svg)](https://code.claude.com/docs/en/skills)
 [![Agent](https://img.shields.io/badge/Agent-Codex,_Cursor,_Grok,_OpenCode,_pi,_Antigravity,_Claude_Code-green.svg)](https://github.com/satriazoid/readmeskill#installation)
+[![Release](https://img.shields.io/badge/Release-v0.5.0-blue.svg)](https://github.com/satriazoid/readmeskill/releases)
 
 [English](../readme.md) · [中文](readme.zh.md) · [Bahasa Indonesia](readme.id.md) · **日本語** · [Français](readme.fr.md) · [العربية](readme.ar.md) · [Русский](readme.ru.md)
 
@@ -63,7 +64,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 2. エージェントをリロードします。Claude Code と OpenCode はスキルフォルダを監視して読み込みますが、Codex と Cursor は一覧に出すために再起動が必要な場合があります。
 3. ファイルの先頭が `name: readme-writing-capitalpluse` であることを確認します。`description` はエージェントがタスクを照合する根拠なので、そのままにします。
 
-`main` を追わずに特定の release に固定する場合は、URL の `main` を `v0.4.1` に置き換えます。更新する場合は同じコマンドを再実行します。`-OutFile` と `-o` はどちらも既存ファイルを上書きします。
+`main` を追わずに特定の release に固定する場合は、URL の `main` を最新タグ `v0.4.1` に置き換えます。`v0.5.0` は現在 `main` 上にのみ存在し、タグを push するまで 404 になります。更新する場合は同じコマンドを再実行します。`-OutFile` と `-o` はどちらも既存ファイルを上書きします。
 
 手動の方法: https://github.com/satriazoid/readmeskill/blob/main/SKILL.md を開き、Raw をクリックして、上記のフォルダに `SKILL.md` として保存します。
 
@@ -76,7 +77,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | 種類 | 場所 | 主な特徴 |
 |---|---|---|
 | Type 1（portal） | ルートの `readme.md` | `## Project` フォルダ表、`## N.` でサブプロジェクトごと、`### N.1 Actual Results`、ネスト README への参照、`**Tools**` |
-| Type 2（サブプロジェクト） | 各フォルダの readme | `## Notebook`/`## File`、`Alur analisis:`、`###` の詳細節、`## N. Actual Results`、Dependencies |
+| Type 2（サブプロジェクト） | 各フォルダの readme | `## Files`、`###` の詳細節、`## N. Actual Results`、Dependencies |
 
 収録している節:
 
@@ -98,10 +99,12 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | 項目 | 値 |
 |---|---|
 | ファイル形式 | 単一 SKILL.md、`antitextai` と同じ構成 |
-| Frontmatter | `name`、`description`（**57 文字**、60 未満）、`platforms` 完備 |
-| Antitextai `verify --strict` | v0.1.0 と v0.2.0 で **0 dirty** |
-| サイズ | 12,497 バイト（v0.1.0）、13,462 バイト（v0.2.0） |
-| インストール状態 | `~/.config/opencode/skills/readme-writing-capitalpluse/` で有効 |
+| Frontmatter | `name`、`description`（**79 文字**）、`platforms` 完備 |
+| Antitextai `verify --strict` | このセッションでは検証せず（コマンド未実行） |
+| サイズ | **22,835 バイト**（`SKILL.md`、v0.5.0）、`readme.md` 書き換え前 **6,263 バイト** |
+| インストール状態 | `~/.claude/skills/readme-writing-capitalpluse/` と `~/.config/opencode/skills/readme-writing-capitalpluse/` で有効 |
+| リリースタグ | ローカル `git tag` は空、リモートには **v0.4.0** と **v0.4.1** のみ - **v0.5.0** タグはなく、このバージョンの固定ダウンロードはなし |
+| Docs | `docs/` 配下に 6 言語版、言語切替の全リンク先が存在 |
 
 ## フォルダ構成
 
@@ -110,12 +113,12 @@ readmeskill/
 ├── SKILL.md
 ├── readme.md
 └── docs/
-    ├── docs/readme.zh.md
-    ├── docs/readme.id.md
-    ├── docs/readme.ja.md
-    ├── docs/readme.fr.md
-    ├── docs/readme.ar.md
-    └── docs/readme.ru.md
+    ├── readme.zh.md
+    ├── readme.id.md
+    ├── readme.ja.md
+    ├── readme.fr.md
+    ├── readme.ar.md
+    └── readme.ru.md
 ```
 
 ## 注意

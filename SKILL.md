@@ -1,7 +1,7 @@
 ---
 name: readme-writing-capitalpluse
 description: Write README.md in portal and sub-project layouts with an Actual Results table.
-version: 0.4.1
+version: 0.5.0
 author: Satria Alfa, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -23,6 +23,13 @@ folders - scannable, uniform, and honest about execution results.
 
 This skill covers the parent README and the per-sub-project README. It does not
 cover app/service READMEs; use the normal project conventions for those.
+
+Reference corpus: `C:\System\Code\3-Satriazoid\Datascience\CapitalPluse\readme.md`
+and its per-sub-project READMEs. Every layout claim below came from that repo.
+When this file and the repo disagree, re-read the repo and fix this file.
+
+File names: the README is always lowercase `readme.md`; `SKILL.md` is always
+uppercase. Windows resolves either case, Linux does not - write the exact case.
 
 Default language is English, with English technical terms kept as-is (EDA,
 GARCH, walk-forward, silhouette, etc.). Section labels stay in English exactly as
@@ -85,8 +92,8 @@ Steps:
    what the agent matches tasks against, so leave it intact.
 
 To pin a release instead of the moving `main` branch, replace `main` in the URL with
-`v0.4.1`. To update, run the same command again: `-OutFile` and `-o` overwrite the
-existing file.
+`v0.5.0`. To update, run the same command again: `-OutFile` and `-o` overwrite the
+existing file. (No release tag exists yet; pinning returns 404 until a tag is pushed.)
 
 Manual fallback: open https://github.com/satriazoid/readmeskill/blob/main/SKILL.md,
 click Raw, and save the page as `SKILL.md` in the folder above.
@@ -110,7 +117,20 @@ only labels and prose differ:
 
 Naming: the default English README is `readme.md`; the rest carry a language
 suffix - `readme.zh.md`, `readme.id.md`, `readme.ja.md`, `readme.fr.md`,
-`readme.ar.md`, `readme.ru.md`. `SKILL.md` stays a single English file.
+`readme.ar.md`, `readme.ru.md`. All variants live under `docs/`; `SKILL.md` stays
+a single English file.
+
+Language switcher: one line directly under the badge stack, English first and
+bold, the rest in reading order `zh, id, ja, fr, ar, ru`, separated by ` · `.
+Links are relative to the file's real location - `docs/readme.zh.md` from
+`readme.md`, `readme.zh.md` from `docs/readme.<lang>.md`. Format:
+
+```
+**English** · [中文](docs/readme.zh.md) · [Bahasa Indonesia](docs/readme.id.md) · [日本語](docs/readme.ja.md) · [Français](docs/readme.fr.md) · [العربية](docs/readme.ar.md) · [Русский](docs/readme.ru.md)
+```
+
+Add a new language only when its file exists; a switcher link without a file is
+a broken link and is not allowed.
 
 ## When to Use
 
@@ -123,11 +143,15 @@ Don't use for: single-file scripts, web apps, libraries, or repos with one resul
 
 ## Prerequisites
 
-- The repo root plus its sub-folder names and what each one does.
+- The repo root plus its sub-folder names and what each one does (names as they
+  are on disk, exact case).
 - For each sub-project: the files it contains, the tools used, and the actual
   execution results (numbers, dates, model metrics) already produced by a run.
 
 ## Structure Overview
+
+No table of contents. The headings are the navigation; a long Type 1 README
+stays scannable through `## Project` and the `## N.` H2s. Never add a TOC block.
 
 Parent README order (top to bottom):
 
@@ -153,6 +177,11 @@ Parent README order (top to bottom):
    README, and a disclaimer that this is not investment advice.
 9. `## Author` - `name (email) - role`.
 
+Numbering rule: the fixed H2s (`Project`, `Quick Start`, `Folder Structure`,
+`Notes`, `Author`, and Type 2's `Files`) never carry a number. Analysis sections,
+their subsections and the results section are numbered, contiguous, in reading
+order: `## 1.`, `### 1.1`, `## 2.`, `### 2.1`, ... No gaps, no reused numbers.
+
 ## Sub-project README (Type 2)
 
 Each analysis folder has its own README. Parent and sub-project READMEs share
@@ -167,31 +196,49 @@ Order (top to bottom):
 4. Optional 1-2 sentence context paragraph right after the badges (e.g. "an
    extension of module X", "all output is inside the notebook"). Sections 2/3 in
    the source use it; forex/btc go straight to the table.
-5. File table - heading is `## Notebook` (forex, btc, dhe) **or** `## Files` (bri);
-   table `| File | Contents |` listing every `.ipynb` / `.py` / `.csv` with a one-line scope.
+5. File table - heading `## Files` (canonical; keep `## Notebook` only where an
+   existing README already uses it); table `| File | Contents |` listing every
+   `.ipynb` / `.py` / `.csv` with a one-line scope.
 6. Numbered analysis sections `## 1. <Title> (\`file.ipynb\`)`:
    - Optional "Analysis flow:" numbered pipeline (0-based steps: 0. configuration,
      1. load data, ...). Used by forex and btc.
    - Optional `### <Subsection>` deep-dives carrying comparison tables
      (estimators, metrics, hyperparameters, method A vs B).
    - BRI-style uses numbered subsections `### N.1`, `### N.2`, `### N.3`.
-7. `## <N>. Actual Results` - a numbered H2 wherever it falls (2, 3, or 5),
-   opening with a one-line honesty note ("real output, not placeholders; data is
+7. `## <N>. Actual Results` - the H2 that follows the last analysis section,
+   numbered `N = number of analysis sections + 1` (never 2, 3 or 5 by position).
+   Opening is a one-line honesty note ("real output, not placeholders; data is
    live so values can shift"). Then multiple `### <N>.x` tables, each with a
    "Note:" or "Implication:" narrative line after the table.
 8. `## Quick Start` - `### Prerequisites` + `### Dependencies` (a `pip install ...`
    block) + `### Execution` (the `jupyter notebook <file>.ipynb` commands).
 9. `## Folder Structure` - plain fence, includes `.gitignore` and any `data/`,
    `scripts/`, `_build/` sub-folders.
-10. `## Notes` - bullets, ending with the "education, not a recommendation" disclaimer.
+10. `## Notes` - bullets, ending with the canonical disclaimer.
 
-Variant notes: the file-table heading varies (`Notebook` vs `Files`); the results
-section number moves with the analysis count; multi-method folders add a
-`| Aspect | Method A | Method B |` comparison table before the results.
+Variant notes: multi-method folders add a `| Aspect | Method A | Method B |`
+comparison table before the results. The file-table heading and the results
+number are fixed by the rules above, not by position in the source.
 
 ## Procedure
 
 Pick the type first: root `readme.md` -> Type 1; a folder's `readme.md` -> Type 2.
+
+Empty folders (no notebook, no script, no data) get no README and no row in the
+`## Project` table - an empty folder is not a sub-project. A sub-sub-folder is
+described inside its parent's README, not given a third type. N = 1 is fine: a
+Type 1 README with one sub-project is still a portal, not a Type 2 file.
+
+Existing README: rewrite in place when it already matches the layout. When it
+does not, rewrite it fully - do not merge old prose into the new skeleton. Carry
+over only facts that pass the results rules (real numbers, real dates, real tool
+names); drop the rest. The new file goes to the same path; do not create
+`readme.new.md` or keep the old one beside it.
+
+Output contract: the deliverable is the written file at its path (`readme.md` in
+the repo root for Type 1, `readme.md` in the folder for Type 2). Write it to
+disk; never leave the README only in chat. Overwriting the old file is the
+normal outcome.
 
 ### Type 1 (parent portal)
 
@@ -213,7 +260,7 @@ and the per-section intro are included only when applicable.
 ### Type 2 (sub-project)
 
 1. Write the H1, blockquote intro, and 2-3 badges; add the optional context paragraph.
-2. Add the file table (`## Notebook` or `## Files`) listing every file in the folder.
+2. Add the file table (`## Files`) listing every file in the folder.
 3. For each notebook, add `## <N>. <Title> (\`file.ipynb\`)` with the optional
    "Analysis flow:" pipeline and `###` deep-dive tables.
 4. Add `## <N>. Actual Results` with the honesty line and `### <N>.x` tables,
@@ -234,6 +281,46 @@ has a narrative line; Quick Start includes a `pip install` block and the run com
 - A failing result is stated as a failure, e.g. `**FAIL** (reason)`, not hidden.
 - Never invent metrics. If a number was not produced, omit the row rather than
   fabricate it.
+- No-run case: if nothing has been executed yet, the section still exists and
+  says so in the honesty line - `Not yet executed; no results recorded.` - and
+  the repo is marked not ready to publish. Do not fill it with planned targets.
+
+### Number and date format
+
+- Dates are ISO `YYYY-MM-DD` everywhere, absolute - never "last week" or "today".
+- Thousands use the comma separator (`12,497`), decimals use a dot with the
+  precision the output actually produced (do not round 0.7319 to 0.73).
+- Currency carries its symbol and its market: `$4,215.50`, `Rp15.400.000`,
+  `BTC 0.0421`. Do not convert between currencies in a table.
+- Percentages carry `%` and one decimal unless the source printed more.
+- Every live value names its source or window inline, e.g. `(source \`GC=F\`,
+  2026-07-06 snapshot)`. Timezone only when the output is intraday (state `UTC`).
+- Do not mix units inside one table; split into two tables instead.
+
+### Size and fences
+
+- One bullet per file, one clause per bullet; no bullet over 120 characters.
+- Table rows: 12 maximum (Type 1 `Project` table: 20). Split or drop the rest.
+- Whole README: under 300 lines for Type 1, under 200 for Type 2.
+- Fences: plain ``` ``` with no language tag for folder trees, in both types.
+  `powershell` for Windows command blocks, `bash` for POSIX, `text` only if the
+  block is neither a tree nor a command. Never mix the two tree styles in one file.
+
+### Badges and images
+
+- Type 1: three badges - Python, Data Source, Notebook. Type 2: two - Python and
+  Data Source.
+- Badge link `#` is intentional when no URL exists; the badge is a label, not a
+  link. Do not invent URLs.
+- No screenshots, charts or plot images. The results table is the visual. An
+  image is allowed only if the user asks for it, and then it needs alt text, a
+  caption naming the source, and a file under `docs/`.
+
+### Canonical disclaimer
+
+One closing sentence, same wording in every README: `This project is not
+investment advice. For education, exploration, and research only.` Type 2 may
+shorten it to `For education, exploration, and research only.` Nothing else.
 
 ## Skeleton (Type 1: parent)
 
@@ -284,7 +371,7 @@ C:\path\to\.venv\Scripts\python.exe sub-one\script.py
 
 ## Folder Structure
 
-```text
+```
 Repo/
 ├── sub-one/
 │   ├── 01-analysis.ipynb
@@ -314,7 +401,7 @@ name (email) - role
 
 Optional 1-2 sentence context paragraph framing this sub-project.
 
-## Notebook
+## Files
 
 | File | Contents |
 |---|---|
@@ -371,7 +458,7 @@ sub/
 ## Notes
 
 - Data is live; results change when rerun.
-- Education, not a recommendation.
+- For education, exploration, and research only.
 ````
 
 ## Pitfalls
@@ -381,6 +468,12 @@ sub/
 - Do not use emoji or banner separators; tables and backticks carry the structure.
 - Keep folder names in backticks and match the real on-disk names.
 - The tree in `## Folder Structure` must match the actual folders, or drop it.
+- Do not copy a stale byte count or version number from an earlier README;
+  measure the file again when you cite it.
+- Do not mention "last week", "recently" or "current" without an absolute date.
+- Do not add a TOC, emoji, dividers, or images unless the user asked for them.
+- Do not number the fixed sections (`Project`, `Quick Start`, `Folder Structure`,
+  `Notes`, `Author`, `Files`); they are unnumbered by design.
 
 ## Verification
 
@@ -400,12 +493,25 @@ Type 1 (parent portal):
 Type 2 (sub-project):
 
 - [ ] One H1 + blockquote + 2-3 badges (+ optional context paragraph).
-- [ ] File table (`## Notebook` or `## Files`) lists every file in the folder.
+- [ ] File table (`## Files`) lists every file in the folder.
 - [ ] Analysis sections are numbered `## N.` with optional "Analysis flow:" and `###` deep-dives.
 - [ ] `## N. Actual Results` has the honesty line, `### N.x` tables, and a narrative line per table.
 - [ ] `## Quick Start` has Prerequisites + a Dependencies (`pip install`) block + Execution commands.
 - [ ] `## Folder Structure` plain fence includes `.gitignore` and any `data/`/`scripts/`/`_build/`.
-- [ ] `## Notes` ends with the "education, not a recommendation" disclaimer.
+- [ ] `## Notes` ends with the canonical disclaimer.
+
+Run the checklist, not from memory. Count the headings and the table rows with
+the file itself:
+
+```bash
+grep -c '^## ' readme.md          # H2 count: fixed sections + numbered sections
+grep -n '^## ' readme.md          # ordered headings; numbers must be 1..N, no gaps
+grep -n 'Actual Results' readme.md
+```
+
+Repeat until every box passes. If one box cannot pass because the repo lacks the
+data (e.g. nothing was ever executed), stop and say which box fails and why -
+do not ship a README that silently omits it.
 
 ## Localization
 
