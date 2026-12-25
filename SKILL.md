@@ -1,7 +1,7 @@
 ---
 name: readme-writing-capitalpluse
 description: Write README.md following the CapitalPulse portal schema.
-version: 0.2.0
+version: 0.3.0
 author: Satria Alfa, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -30,7 +30,7 @@ in the source: `Project`, `Actual Results`, `Quick Start`, `Prerequisites`,
 
 ## Languages
 
-The skill and its README are produced in three languages, structurally identical;
+The skill and its README are produced in seven languages, structurally identical;
 only labels and prose differ:
 
 | Language | README file | Section labels |
@@ -38,9 +38,14 @@ only labels and prose differ:
 | English (default) | `readme.md` | Project, Actual Results, Quick Start, Prerequisites, Execution, Folder Structure, Notes, Author |
 | Chinese | `readme.zh.md` | 项目, 实际结果, 快速开始, 前置要求, 运行, 目录结构, 说明, 作者 |
 | Indonesian | `readme.id.md` | Project, Hasil Eksekusi Aktual, Quick Start, Prasyarat, Eksekusi, Struktur Folder, Catatan, Author |
+| Japanese | `readme.ja.md` | プロジェクト, 実際の結果, クイックスタート, 前提条件, 実行, フォルダ構成, 注意, 著者 |
+| French | `readme.fr.md` | Projet, Résultats réels, Démarrage rapide, Prérequis, Exécution, Arborescence, Remarques, Auteur |
+| Arabic | `readme.ar.md` | المشروع, النتائج الفعلية, البدء السريع, المتطلبات, التنفيذ, هيكل المجلد, ملاحظات, المؤلف |
+| Russian | `readme.ru.md` | Проект, Фактические результаты, Быстрый старт, Требования, Запуск, Структура папок, Примечания, Автор |
 
-Naming: the default English README is `readme.md`; Chinese is `readme.zh.md`;
-Indonesian is `readme.id.md`. `SKILL.md` stays a single English file.
+Naming: the default English README is `readme.md`; the rest carry a language
+suffix - `readme.zh.md`, `readme.id.md`, `readme.ja.md`, `readme.fr.md`,
+`readme.ar.md`, `readme.ru.md`. `SKILL.md` stays a single English file.
 
 ## When to Use
 
@@ -339,7 +344,8 @@ Type 2 (sub-project):
 
 ## Localization
 
-When writing `readme.zh.md` or `readme.id.md`, keep the skeleton identical and
+When writing any `readme.<lang>.md` variant, keep the skeleton identical and
 translate only labels and prose; keep file names, commands, table columns, and
 URLs unchanged. Keep technical terms in English (EDA, GARCH, walk-forward,
-silhouette, pip, jupyter, .ipynb).
+silhouette, pip, jupyter, .ipynb). Use the label mapping in the Languages table
+rather than inventing new headings.
