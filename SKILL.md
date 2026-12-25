@@ -1,7 +1,7 @@
 ---
 name: readme-writing-capitalpluse
 description: Write README.md in portal and sub-project layouts with an Actual Results table.
-version: 0.4.0
+version: 0.4.1
 author: Satria Alfa, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -85,7 +85,7 @@ Steps:
    what the agent matches tasks against, so leave it intact.
 
 To pin a release instead of the moving `main` branch, replace `main` in the URL with
-`v0.4.0`. To update, run the same command again: `-OutFile` and `-o` overwrite the
+`v0.4.1`. To update, run the same command again: `-OutFile` and `-o` overwrite the
 existing file.
 
 Manual fallback: open https://github.com/satriazoid/readmeskill/blob/main/SKILL.md,

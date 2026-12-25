@@ -62,7 +62,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 2. أعد تحميل الوكيل. يراقب Claude Code و OpenCode مجلد مهاراتهما ويلتقطانه؛ وقد يحتاج Codex و Cursor إلى إعادة تشغيل لإدراجه.
 3. تأكد أن الملف يبدأ بـ `name: readme-writing-capitalpluse`. `description` هو ما يطابق عليه الوكيل المهام، فاتركه دون تغيير.
 
-للتثبيت على release بدلًا من تتبع `main`، استبدل `main` في الرابط بـ `v0.4.0`. التحديث: أعد تشغيل نفس الأمر؛ يستبدل `-OutFile` و `-o` الملف الموجود.
+للتثبيت على release بدلًا من تتبع `main`، استبدل `main` في الرابط بـ `v0.4.1`. التحديث: أعد تشغيل نفس الأمر؛ يستبدل `-OutFile` و `-o` الملف الموجود.
 
 الطريقة اليدوية: افتح https://github.com/satriazoid/readmeskill/blob/main/SKILL.md، وانقر Raw، واحفظ الصفحة باسم `SKILL.md` في المجلد أعلاه.
 

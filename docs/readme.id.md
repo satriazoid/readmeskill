@@ -63,7 +63,7 @@ Langkah:
 2. Muat ulang agen. Claude Code dan OpenCode memantau folder skill dan langsung membacanya; Codex dan Cursor mungkin perlu restart agar terdaftar.
 3. Pastikan file diawali `name: readme-writing-capitalpluse`. `description` adalah dasar agen mencocokkan tugas, jadi biarkan apa adanya.
 
-Untuk mengunci ke release tertentu alih-alih mengikuti `main`, ganti `main` pada URL dengan `v0.4.0`. Memperbarui: jalankan perintah yang sama lagi; `-OutFile` dan `-o` menimpa file lama.
+Untuk mengunci ke release tertentu alih-alih mengikuti `main`, ganti `main` pada URL dengan `v0.4.1`. Memperbarui: jalankan perintah yang sama lagi; `-OutFile` dan `-o` menimpa file lama.
 
 Cara manual: buka https://github.com/satriazoid/readmeskill/blob/main/SKILL.md, klik Raw, lalu simpan sebagai `SKILL.md` di folder di atas.
 

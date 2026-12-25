@@ -63,7 +63,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 2. エージェントをリロードします。Claude Code と OpenCode はスキルフォルダを監視して読み込みますが、Codex と Cursor は一覧に出すために再起動が必要な場合があります。
 3. ファイルの先頭が `name: readme-writing-capitalpluse` であることを確認します。`description` はエージェントがタスクを照合する根拠なので、そのままにします。
 
-`main` を追わずに特定の release に固定する場合は、URL の `main` を `v0.4.0` に置き換えます。更新する場合は同じコマンドを再実行します。`-OutFile` と `-o` はどちらも既存ファイルを上書きします。
+`main` を追わずに特定の release に固定する場合は、URL の `main` を `v0.4.1` に置き換えます。更新する場合は同じコマンドを再実行します。`-OutFile` と `-o` はどちらも既存ファイルを上書きします。
 
 手動の方法: https://github.com/satriazoid/readmeskill/blob/main/SKILL.md を開き、Raw をクリックして、上記のフォルダに `SKILL.md` として保存します。
 

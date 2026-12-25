@@ -62,7 +62,7 @@ Portée projet : placez le même fichier dans `.agents/skills/readme-writing-cap
 2. Rechargez l'agent. Claude Code et OpenCode surveillent leur dossier de compétences et l'adoptent ; Codex et Cursor peuvent nécessiter un redémarrage pour le lister.
 3. Vérifiez que le fichier commence par `name: readme-writing-capitalpluse`. `description` est ce que l'agent utilise pour correspondre aux tâches, alors laissez-la intacte.
 
-Pour épingler une release au lieu de suivre `main`, remplacez `main` dans l'URL par `v0.4.0`. Mise à jour : relancez la même commande ; `-OutFile` et `-o` écrasent le fichier existant.
+Pour épingler une release au lieu de suivre `main`, remplacez `main` dans l'URL par `v0.4.1`. Mise à jour : relancez la même commande ; `-OutFile` et `-o` écrasent le fichier existant.
 
 Méthode manuelle : ouvrez https://github.com/satriazoid/readmeskill/blob/main/SKILL.md, cliquez sur Raw, puis enregistrez la page sous `SKILL.md` dans le dossier ci-dessus.
 
