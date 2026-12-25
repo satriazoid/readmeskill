@@ -5,17 +5,19 @@
 [![Format](https://img.shields.io/badge/Format-SKILL.md-blue.svg)](https://code.claude.com/docs/en/skills)
 [![Agent](https://img.shields.io/badge/Agent-Codex,_Cursor,_Grok,_OpenCode,_pi,_Antigravity,_Claude_Code-green.svg)](https://github.com/satriazoid/readmeskill#installation)
 
+[English](../readme.md) · [中文](readme.zh.md) · **Bahasa Indonesia** · [日本語](readme.ja.md) · [Français](readme.fr.md) · [العربية](readme.ar.md) · [Русский](readme.ru.md)
+
 ## File
 
 | File | Isi |
 |---|---|
 | `SKILL.md` | Definisi skill: frontmatter + When to Use, Prerequisites, dua tipe README, Procedure, Results Table Rules, Skeleton, Pitfalls, Verification, Languages |
 | `readme.md` | README bahasa Inggris (default) |
-| `readme.zh.md`, `readme.id.md`, `readme.ja.md`, `readme.fr.md`, `readme.ar.md`, `readme.ru.md` | README ini dalam bahasa Mandarin, Indonesia, Jepang, Prancis, Arab, Rusia |
+| `docs/readme.zh.md`, `docs/readme.id.md`, `docs/readme.ja.md`, `docs/readme.fr.md`, `docs/readme.ar.md`, `docs/readme.ru.md` | README ini dalam bahasa Mandarin, Indonesia, Jepang, Prancis, Arab, Rusia |
 
 ## Pemasangan
 
-Skill ini adalah satu file Markdown. Salin `SKILL.md` ke folder skill yang dipindai agen Anda; file `readme.*.md` hanya dokumentasi dan tidak pernah dimuat.
+Skill ini adalah satu file Markdown. Salin `SKILL.md` ke folder skill yang dipindai agen Anda; file `docs/readme.*.md` hanya dokumentasi dan tidak pernah dimuat.
 
 | Agen | Folder skill |
 |---|---|
@@ -107,16 +109,17 @@ Pengecekan nyata atas `SKILL.md` (bukan placeholder):
 readmeskill/
 ├── SKILL.md
 ├── readme.md
-├── readme.zh.md
-├── readme.id.md
-├── readme.ja.md
-├── readme.fr.md
-├── readme.ar.md
-└── readme.ru.md
+└── docs/
+    ├── docs/readme.zh.md
+    ├── docs/readme.id.md
+    ├── docs/readme.ja.md
+    ├── docs/readme.fr.md
+    ├── docs/readme.ar.md
+    └── docs/readme.ru.md
 ```
 
 ## Catatan
 
 - Ini paket skill, bukan repo analisis; README ini adaptasi Type 2 untuk mendokumentasikan isi folder.
 - Tidak ada model yang dijalankan, sehingga "Hasil Eksekusi Aktual" berisi hasil pengecekan nyata.
-- Bahasa: English (`readme.md`, default), Chinese (`readme.zh.md`), Indonesian (`readme.id.md`), Japanese (`readme.ja.md`), French (`readme.fr.md`), Arabic (`readme.ar.md`), Russian (`readme.ru.md`).
+- Bahasa: English (`readme.md`, default), Chinese (`docs/readme.zh.md`), Indonesian (`docs/readme.id.md`), Japanese (`docs/readme.ja.md`), French (`docs/readme.fr.md`), Arabic (`docs/readme.ar.md`), Russian (`docs/readme.ru.md`).

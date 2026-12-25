@@ -6,17 +6,19 @@
 [![Agent](https://img.shields.io/badge/Agent-Codex,_Cursor,_Grok,_OpenCode,_pi,_Antigravity,_Claude_Code-green.svg)](https://github.com/satriazoid/readmeskill#installation)
 [![Release](https://img.shields.io/badge/Release-v0.4.0-blue.svg)](https://github.com/satriazoid/readmeskill/releases)
 
+**English** · [中文](docs/readme.zh.md) · [Bahasa Indonesia](docs/readme.id.md) · [日本語](docs/readme.ja.md) · [Français](docs/readme.fr.md) · [العربية](docs/readme.ar.md) · [Русский](docs/readme.ru.md)
+
 ## Files
 
 | File | Contents |
 |---|---|
 | `SKILL.md` | Skill definition: frontmatter + When to Use, Prerequisites, two README types, Procedure, Results Table Rules, Skeletons, Pitfalls, Verification, Languages |
 | `readme.md` | English README (default) |
-| `readme.zh.md`, `readme.id.md`, `readme.ja.md`, `readme.fr.md`, `readme.ar.md`, `readme.ru.md` | This README in Chinese, Indonesian, Japanese, French, Arabic, Russian |
+| `docs/readme.zh.md`, `docs/readme.id.md`, `docs/readme.ja.md`, `docs/readme.fr.md`, `docs/readme.ar.md`, `docs/readme.ru.md` | This README in Chinese, Indonesian, Japanese, French, Arabic, Russian |
 
 ## Installation
 
-The skill is one Markdown file. Copy `SKILL.md` into the skills folder your agent scans; the `readme.*.md` files are documentation and are never loaded.
+The skill is one Markdown file. Copy `SKILL.md` into the skills folder your agent scans; the `docs/readme.*.md` files are documentation and are never loaded.
 
 | Agent | Skills folder |
 |---|---|
@@ -109,16 +111,17 @@ Real checks on `SKILL.md` (not placeholders):
 readmeskill/
 ├── SKILL.md
 ├── readme.md
-├── readme.zh.md
-├── readme.id.md
-├── readme.ja.md
-├── readme.fr.md
-├── readme.ar.md
-└── readme.ru.md
+└── docs/
+    ├── docs/readme.zh.md
+    ├── docs/readme.id.md
+    ├── docs/readme.ja.md
+    ├── docs/readme.fr.md
+    ├── docs/readme.ar.md
+    └── docs/readme.ru.md
 ```
 
 ## Notes
 
 - This is a skill package, not an analysis repo; this README is a Type 2 adaptation documenting the folder contents.
 - No model was run, so "Actual Results" records the real verification checks.
-- Languages: English (`readme.md`, default), Chinese (`readme.zh.md`), Indonesian (`readme.id.md`), Japanese (`readme.ja.md`), French (`readme.fr.md`), Arabic (`readme.ar.md`), Russian (`readme.ru.md`).
+- Languages: English (`readme.md`, default), Chinese (`docs/readme.zh.md`), Indonesian (`docs/readme.id.md`), Japanese (`docs/readme.ja.md`), French (`docs/readme.fr.md`), Arabic (`docs/readme.ar.md`), Russian (`docs/readme.ru.md`).

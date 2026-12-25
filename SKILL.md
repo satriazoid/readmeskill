@@ -32,7 +32,7 @@ in the source: `Project`, `Actual Results`, `Quick Start`, `Prerequisites`,
 ## Installing
 
 The skill is one Markdown file. Copy `SKILL.md` into the skills folder your agent
-scans; the `readme.*.md` files are documentation and are never loaded.
+scans; the `docs/readme.*.md` files are documentation and are never loaded.
 
 | Agent | Skills folder |
 |---|---|

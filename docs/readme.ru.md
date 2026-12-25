@@ -5,17 +5,19 @@
 [![Format](https://img.shields.io/badge/Format-SKILL.md-blue.svg)](https://code.claude.com/docs/en/skills)
 [![Agent](https://img.shields.io/badge/Agent-Codex,_Cursor,_Grok,_OpenCode,_pi,_Antigravity,_Claude_Code-green.svg)](https://github.com/satriazoid/readmeskill#installation)
 
+[English](../readme.md) · [中文](readme.zh.md) · [Bahasa Indonesia](readme.id.md) · [日本語](readme.ja.md) · [Français](readme.fr.md) · [العربية](readme.ar.md) · **Русский**
+
 ## Файлы
 
 | Файл | Содержание |
 |---|---|
 | `SKILL.md` | Определение навыка: frontmatter + When to Use, Prerequisites, два типа README, Procedure, Results Table Rules, Skeleton, Pitfalls, Verification, Languages |
 | `readme.md` | README на английском (по умолчанию) |
-| `readme.zh.md`, `readme.id.md`, `readme.ja.md`, `readme.fr.md`, `readme.ar.md`, `readme.ru.md` | Этот README на китайском, индонезийском, японском, французском, арабском и русском |
+| `docs/readme.zh.md`, `docs/readme.id.md`, `docs/readme.ja.md`, `docs/readme.fr.md`, `docs/readme.ar.md`, `docs/readme.ru.md` | Этот README на китайском, индонезийском, японском, французском, арабском и русском |
 
 ## Установка
 
-Навык - это один файл Markdown. Скопируйте `SKILL.md` в папку навыков, которую сканирует ваш агент; файлы `readme.*.md` - только документация и никогда не загружаются.
+Навык - это один файл Markdown. Скопируйте `SKILL.md` в папку навыков, которую сканирует ваш агент; файлы `docs/readme.*.md` - только документация и никогда не загружаются.
 
 | Агент | Папка навыков |
 |---|---|
@@ -106,16 +108,17 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 readmeskill/
 ├── SKILL.md
 ├── readme.md
-├── readme.zh.md
-├── readme.id.md
-├── readme.ja.md
-├── readme.fr.md
-├── readme.ar.md
-└── readme.ru.md
+└── docs/
+    ├── docs/readme.zh.md
+    ├── docs/readme.id.md
+    ├── docs/readme.ja.md
+    ├── docs/readme.fr.md
+    ├── docs/readme.ar.md
+    └── docs/readme.ru.md
 ```
 
 ## Примечания
 
 - Это пакет навыка, а не репозиторий анализа; этот README является адаптацией Type 2 и описывает содержимое папки.
 - Модель не запускалась, поэтому раздел "Фактические результаты" содержит результаты реальных проверок.
-- Языки: English (`readme.md`, по умолчанию), Chinese (`readme.zh.md`), Indonesian (`readme.id.md`), Japanese (`readme.ja.md`), French (`readme.fr.md`), Arabic (`readme.ar.md`), Russian (`readme.ru.md`).
+- Языки: English (`readme.md`, по умолчанию), Chinese (`docs/readme.zh.md`), Indonesian (`docs/readme.id.md`), Japanese (`docs/readme.ja.md`), French (`docs/readme.fr.md`), Arabic (`docs/readme.ar.md`), Russian (`docs/readme.ru.md`).

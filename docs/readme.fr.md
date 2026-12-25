@@ -5,17 +5,19 @@
 [![Format](https://img.shields.io/badge/Format-SKILL.md-blue.svg)](https://code.claude.com/docs/en/skills)
 [![Agent](https://img.shields.io/badge/Agent-Codex,_Cursor,_Grok,_OpenCode,_pi,_Antigravity,_Claude_Code-green.svg)](https://github.com/satriazoid/readmeskill#installation)
 
+[English](../readme.md) · [中文](readme.zh.md) · [Bahasa Indonesia](readme.id.md) · [日本語](readme.ja.md) · **Français** · [العربية](readme.ar.md) · [Русский](readme.ru.md)
+
 ## Fichiers
 
 | Fichier | Contenu |
 |---|---|
 | `SKILL.md` | Définition de la compétence : frontmatter + When to Use, Prerequisites, deux types de README, Procedure, Results Table Rules, Skeleton, Pitfalls, Verification, Languages |
 | `readme.md` | README en anglais (par défaut) |
-| `readme.zh.md`, `readme.id.md`, `readme.ja.md`, `readme.fr.md`, `readme.ar.md`, `readme.ru.md` | Ce README en chinois, indonésien, japonais, français, arabe et russe |
+| `docs/readme.zh.md`, `docs/readme.id.md`, `docs/readme.ja.md`, `docs/readme.fr.md`, `docs/readme.ar.md`, `docs/readme.ru.md` | Ce README en chinois, indonésien, japonais, français, arabe et russe |
 
 ## Installation
 
-La compétence est un seul fichier Markdown. Copiez `SKILL.md` dans le dossier de compétences scanné par votre agent ; les fichiers `readme.*.md` ne servent que de documentation et ne sont jamais chargés.
+La compétence est un seul fichier Markdown. Copiez `SKILL.md` dans le dossier de compétences scanné par votre agent ; les fichiers `docs/readme.*.md` ne servent que de documentation et ne sont jamais chargés.
 
 | Agent | Dossier de compétences |
 |---|---|
@@ -106,16 +108,17 @@ Vérifications réelles sur `SKILL.md` (pas des placeholders) :
 readmeskill/
 ├── SKILL.md
 ├── readme.md
-├── readme.zh.md
-├── readme.id.md
-├── readme.ja.md
-├── readme.fr.md
-├── readme.ar.md
-└── readme.ru.md
+└── docs/
+    ├── docs/readme.zh.md
+    ├── docs/readme.id.md
+    ├── docs/readme.ja.md
+    ├── docs/readme.fr.md
+    ├── docs/readme.ar.md
+    └── docs/readme.ru.md
 ```
 
 ## Remarques
 
 - C'est un paquet de compétence, pas un dépôt d'analyse ; ce README est une adaptation du Type 2 qui documente le contenu du dossier.
 - Aucun modèle n'a été exécuté : "Résultats réels" contient les vérifications effectuées.
-- Langues : English (`readme.md`, défaut), Chinese (`readme.zh.md`), Indonesian (`readme.id.md`), Japanese (`readme.ja.md`), French (`readme.fr.md`), Arabic (`readme.ar.md`), Russian (`readme.ru.md`).
+- Langues : English (`readme.md`, défaut), Chinese (`docs/readme.zh.md`), Indonesian (`docs/readme.id.md`), Japanese (`docs/readme.ja.md`), French (`docs/readme.fr.md`), Arabic (`docs/readme.ar.md`), Russian (`docs/readme.ru.md`).

@@ -5,17 +5,19 @@
 [![Format](https://img.shields.io/badge/Format-SKILL.md-blue.svg)](https://code.claude.com/docs/en/skills)
 [![Agent](https://img.shields.io/badge/Agent-Codex,_Cursor,_Grok,_OpenCode,_pi,_Antigravity,_Claude_Code-green.svg)](https://github.com/satriazoid/readmeskill#installation)
 
+[English](../readme.md) · [中文](readme.zh.md) · [Bahasa Indonesia](readme.id.md) · **日本語** · [Français](readme.fr.md) · [العربية](readme.ar.md) · [Русский](readme.ru.md)
+
 ## ファイル
 
 | ファイル | 内容 |
 |---|---|
 | `SKILL.md` | スキルの定義: frontmatter + When to Use、Prerequisites、2 種類の README、Procedure、Results Table Rules、Skeleton、Pitfalls、Verification、Languages |
 | `readme.md` | 英語版 README（デフォルト） |
-| `readme.zh.md`、`readme.id.md`、`readme.ja.md`、`readme.fr.md`、`readme.ar.md`、`readme.ru.md` | この README の中国語版、インドネシア語版、日本語版、フランス語版、アラビア語版、ロシア語版 |
+| `docs/readme.zh.md`、`docs/readme.id.md`、`docs/readme.ja.md`、`docs/readme.fr.md`、`docs/readme.ar.md`、`docs/readme.ru.md` | この README の中国語版、インドネシア語版、日本語版、フランス語版、アラビア語版、ロシア語版 |
 
 ## インストール
 
-スキルは 1 つの Markdown ファイルです。`SKILL.md` を、お使いのエージェントがスキャンするスキルフォルダにコピーします。`readme.*.md` はドキュメントであり、読み込まれることはありません。
+スキルは 1 つの Markdown ファイルです。`SKILL.md` を、お使いのエージェントがスキャンするスキルフォルダにコピーします。`docs/readme.*.md` はドキュメントであり、読み込まれることはありません。
 
 | エージェント | スキルフォルダ |
 |---|---|
@@ -107,16 +109,17 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 readmeskill/
 ├── SKILL.md
 ├── readme.md
-├── readme.zh.md
-├── readme.id.md
-├── readme.ja.md
-├── readme.fr.md
-├── readme.ar.md
-└── readme.ru.md
+└── docs/
+    ├── docs/readme.zh.md
+    ├── docs/readme.id.md
+    ├── docs/readme.ja.md
+    ├── docs/readme.fr.md
+    ├── docs/readme.ar.md
+    └── docs/readme.ru.md
 ```
 
 ## 注意
 
 - これはスキルのパッケージであり、分析リポジトリではありません。この README は Type 2 を応用してフォルダの中身を説明しています。
 - モデルは実行していないため、"実際の結果" には実測チェックの結果を記載しています。
-- 言語: English（`readme.md`、デフォルト）、Chinese（`readme.zh.md`）、Indonesian（`readme.id.md`）、Japanese（`readme.ja.md`）、French（`readme.fr.md`）、Arabic（`readme.ar.md`）、Russian（`readme.ru.md`）。
+- 言語: English（`readme.md`、デフォルト）、Chinese（`docs/readme.zh.md`）、Indonesian（`docs/readme.id.md`）、Japanese（`docs/readme.ja.md`）、French（`docs/readme.fr.md`）、Arabic（`docs/readme.ar.md`）、Russian（`docs/readme.ru.md`）。

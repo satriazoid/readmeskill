@@ -5,17 +5,19 @@
 [![Format](https://img.shields.io/badge/Format-SKILL.md-blue.svg)](https://code.claude.com/docs/en/skills)
 [![Agent](https://img.shields.io/badge/Agent-Codex,_Cursor,_Grok,_OpenCode,_pi,_Antigravity,_Claude_Code-green.svg)](https://github.com/satriazoid/readmeskill#installation)
 
+[English](../readme.md) · [中文](readme.zh.md) · [Bahasa Indonesia](readme.id.md) · [日本語](readme.ja.md) · [Français](readme.fr.md) · **العربية** · [Русский](readme.ru.md)
+
 ## الملفات
 
 | الملف | المحتوى |
 |---|---|
 | `SKILL.md` | تعريف المهارة: frontmatter + When to Use و Prerequisites ونوعا README و Procedure و Results Table Rules و Skeleton و Pitfalls و Verification و Languages |
 | `readme.md` | نسخة README بالإنجليزية (الافتراضية) |
-| `readme.zh.md` و `readme.id.md` و `readme.ja.md` و `readme.fr.md` و `readme.ar.md` و `readme.ru.md` | هذا README بالصينية والإندونيسية واليابانية والفرنسية والعربية والروسية |
+| `docs/readme.zh.md` و `docs/readme.id.md` و `docs/readme.ja.md` و `docs/readme.fr.md` و `docs/readme.ar.md` و `docs/readme.ru.md` | هذا README بالصينية والإندونيسية واليابانية والفرنسية والعربية والروسية |
 
 ## التثبيت
 
-المهارة ملف Markdown واحد. انسخ `SKILL.md` إلى مجلد المهارات الذي يفحصه وكيلك؛ ملفات `readme.*.md` مجرد توثيق ولا تُحمَّل أبدًا.
+المهارة ملف Markdown واحد. انسخ `SKILL.md` إلى مجلد المهارات الذي يفحصه وكيلك؛ ملفات `docs/readme.*.md` مجرد توثيق ولا تُحمَّل أبدًا.
 
 | الوكيل | مجلد المهارات |
 |---|---|
@@ -106,16 +108,17 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 readmeskill/
 ├── SKILL.md
 ├── readme.md
-├── readme.zh.md
-├── readme.id.md
-├── readme.ja.md
-├── readme.fr.md
-├── readme.ar.md
-└── readme.ru.md
+└── docs/
+    ├── docs/readme.zh.md
+    ├── docs/readme.id.md
+    ├── docs/readme.ja.md
+    ├── docs/readme.fr.md
+    ├── docs/readme.ar.md
+    └── docs/readme.ru.md
 ```
 
 ## ملاحظات
 
 - هذه حزمة مهارة، وليست مستودع تحليل؛ هذا README نسخة معدّلة من Type 2 لتوثيق محتويات المجلد.
 - لم يُشغَّل أي نموذج، لذلك يسجل قسم "النتائج الفعلية" نتائج الفحص الحقيقية.
-- اللغات: English (`readme.md`، الافتراضية)، Chinese (`readme.zh.md`)، Indonesian (`readme.id.md`)، Japanese (`readme.ja.md`)، French (`readme.fr.md`)، Arabic (`readme.ar.md`)، Russian (`readme.ru.md`).
+- اللغات: English (`readme.md`، الافتراضية)، Chinese (`docs/readme.zh.md`)، Indonesian (`docs/readme.id.md`)، Japanese (`docs/readme.ja.md`)، French (`docs/readme.fr.md`)، Arabic (`docs/readme.ar.md`)، Russian (`docs/readme.ru.md`).
