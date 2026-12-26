@@ -103,31 +103,35 @@ The skill needs no scripts, no packages and no shell commands of its own.
 
 ## Languages
 
-The skill and its README are produced in seven languages, structurally identical;
-only labels and prose differ:
+The skill and its README are produced in seven languages plus two optional variants,
+structurally identical; only labels and prose differ:
 
 | Language | README file | Section labels |
 |---|---|---|
 | English (default) | `readme.md` | Project, Actual Results, Quick Start, Prerequisites, Execution, Folder Structure, Notes, Author |
 | Chinese | `readme.zh.md` | 项目, 实际结果, 快速开始, 前置要求, 运行, 目录结构, 说明, 作者 |
 | Indonesian | `readme.id.md` | Project, Hasil Eksekusi Aktual, Quick Start, Prasyarat, Eksekusi, Struktur Folder, Catatan, Author |
+| Malay (optional) | `readme.ms.md` | Projek, Hasil Eksekusi Aktual, Quick Start, Prasyarat, Eksekusi, Struktur Folder, Catatan, Author |
 | Japanese | `readme.ja.md` | プロジェクト, 実際の結果, クイックスタート, 前提条件, 実行, フォルダ構成, 注意, 著者 |
 | French | `readme.fr.md` | Projet, Résultats réels, Démarrage rapide, Prérequis, Exécution, Arborescence, Remarques, Auteur |
 | Arabic | `readme.ar.md` | المشروع, النتائج الفعلية, البدء السريع, المتطلبات, التنفيذ, هيكل المجلد, ملاحظات, المؤلف |
 | Russian | `readme.ru.md` | Проект, Фактические результаты, Быстрый старт, Требования, Запуск, Структура папок, Примечания, Автор |
+| Australian English (optional) | `readme.au.md` | Project, Actual Results, Quick Start, Prerequisites, Execution, Folder Structure, Notes, Author |
 
 Naming: the default English README is `readme.md`; the rest carry a language
-suffix - `readme.zh.md`, `readme.id.md`, `readme.ja.md`, `readme.fr.md`,
-`readme.ar.md`, `readme.ru.md`. All variants live under `docs/`; `SKILL.md` stays
-a single English file.
+suffix - `readme.zh.md`, `readme.id.md`, `readme.ms.md`, `readme.ja.md`,
+`readme.fr.md`, `readme.ar.md`, `readme.ru.md`, `readme.au.md`. All variants live
+under `docs/`; `SKILL.md` stays a single English file. Malay and Australian
+English are optional: they are documented and linked but are not part of the
+seven core languages.
 
 Language switcher: one line directly under the badge stack, English first and
-bold, the rest in reading order `zh, id, ja, fr, ar, ru`, separated by ` · `.
-Links are relative to the file's real location - `docs/readme.zh.md` from
-`readme.md`, `readme.zh.md` from `docs/readme.<lang>.md`. Format:
+bold, the rest in reading order `zh, id, ms, ja, fr, ar, ru, au`, separated by
+` · `. Links are relative to the file's real location - `docs/readme.zh.md`
+from `readme.md`, `readme.zh.md` from `docs/readme.<lang>.md`. Format:
 
 ```
-**English** · [中文](docs/readme.zh.md) · [Bahasa Indonesia](docs/readme.id.md) · [日本語](docs/readme.ja.md) · [Français](docs/readme.fr.md) · [العربية](docs/readme.ar.md) · [Русский](docs/readme.ru.md)
+**English** · [中文](docs/readme.zh.md) · [Bahasa Indonesia](docs/readme.id.md) · [Bahasa Melayu](docs/readme.ms.md) · [日本語](docs/readme.ja.md) · [Français](docs/readme.fr.md) · [العربية](docs/readme.ar.md) · [Русский](docs/readme.ru.md) · [English (AU)](docs/readme.au.md)
 ```
 
 Add a new language only when its file exists; a switcher link without a file is

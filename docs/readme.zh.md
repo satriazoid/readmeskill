@@ -6,7 +6,7 @@
 [![Agent](https://img.shields.io/badge/Agent-Codex,_Cursor,_Grok,_OpenCode,_pi,_Antigravity,_Claude_Code-green.svg)](https://github.com/satriazoid/readmeskill#installation)
 [![Release](https://img.shields.io/badge/Release-v0.5.0-blue.svg)](https://github.com/satriazoid/readmeskill/releases)
 
-[English](../readme.md) · **中文** · [Bahasa Indonesia](readme.id.md) · [日本語](readme.ja.md) · [Français](readme.fr.md) · [العربية](readme.ar.md) · [Русский](readme.ru.md)
+[English](../readme.md) · **中文** · [Bahasa Indonesia](readme.id.md) · [Bahasa Melayu](readme.ms.md) · [日本語](readme.ja.md) · [Français](readme.fr.md) · [العربية](readme.ar.md) · [Русский](readme.ru.md) · [English (AU)](readme.au.md)
 
 ## 文件
 
@@ -14,7 +14,7 @@
 |---|---|
 | `SKILL.md` | 技能定义：frontmatter + When to Use、Prerequisites、两种 README 类型、Procedure、Results Table Rules、Skeleton、Pitfalls、Verification、Languages |
 | `readme.md` | 英文 README（默认） |
-| `docs/readme.zh.md`、`docs/readme.id.md`、`docs/readme.ja.md`、`docs/readme.fr.md`、`docs/readme.ar.md`、`docs/readme.ru.md` | 本 README 的中文、印尼文、日文、法文、阿拉伯文、俄文版本 |
+| `docs/readme.zh.md`、`docs/readme.id.md`、`docs/readme.ms.md`、`docs/readme.ja.md`、`docs/readme.fr.md`、`docs/readme.ar.md`、`docs/readme.ru.md`、`docs/readme.au.md` | 本 README 的中文、印尼文、马来文、日文、法文、阿拉伯文、俄文、澳洲英文版本 |
 
 ## 安装
 
@@ -105,7 +105,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | 大小 | **22,878 字节**（`SKILL.md`，v0.5.0）；`readme.md` **6,910 字节** |
 | Release | 标签 **v0.5.0** 已推送；GitHub Release 于 **2026-12-25** 发布，附 `SKILL.md` 资产（**22,878 字节**） |
 | 安装状态 | 已激活于 `~/.claude/skills/readme-writing-capitalpluse/` 和 `~/.config/opencode/skills/readme-writing-capitalpluse/` |
-| Docs | `docs/` 下有 6 个变体，语言切换器中的所有目标均存在 |
+| Docs | `docs/` 下有 8 个变体，语言切换器中的所有目标均存在 |
 
 ## 目录结构
 
@@ -116,14 +116,16 @@ readmeskill/
 └── docs/
     ├── readme.zh.md
     ├── readme.id.md
+    ├── readme.ms.md
     ├── readme.ja.md
     ├── readme.fr.md
     ├── readme.ar.md
-    └── readme.ru.md
+    ├── readme.ru.md
+    └── readme.au.md
 ```
 
 ## 说明
 
 - 这是技能包，不是分析仓库；本 README 为 Type 2 的适配版，用于说明文件夹内容。
 - 未运行任何模型，"实际结果"记录的是真实检查结果。
-- 语言：English（`readme.md`，默认）、Chinese（`docs/readme.zh.md`）、Indonesian（`docs/readme.id.md`）、Japanese（`docs/readme.ja.md`）、French（`docs/readme.fr.md`）、Arabic（`docs/readme.ar.md`）、Russian（`docs/readme.ru.md`）。
+- 语言：English（`readme.md`，默认）、Chinese（`docs/readme.zh.md`）、Indonesian（`docs/readme.id.md`）、Melayu（`docs/readme.ms.md`，可选）、Japanese（`docs/readme.ja.md`）、French（`docs/readme.fr.md`）、Arabic（`docs/readme.ar.md`）、Russian（`docs/readme.ru.md`）、English Australia（`docs/readme.au.md`，可选）。

@@ -6,7 +6,7 @@
 [![Agent](https://img.shields.io/badge/Agent-Codex,_Cursor,_Grok,_OpenCode,_pi,_Antigravity,_Claude_Code-green.svg)](https://github.com/satriazoid/readmeskill#installation)
 [![Release](https://img.shields.io/badge/Release-v0.5.0-blue.svg)](https://github.com/satriazoid/readmeskill/releases)
 
-[English](../readme.md) · [中文](readme.zh.md) · [Bahasa Indonesia](readme.id.md) · [日本語](readme.ja.md) · [Français](readme.fr.md) · **العربية** · [Русский](readme.ru.md)
+[English](../readme.md) · [中文](readme.zh.md) · [Bahasa Indonesia](readme.id.md) · [Bahasa Melayu](readme.ms.md) · [日本語](readme.ja.md) · [Français](readme.fr.md) · **العربية** · [Русский](readme.ru.md) · [English (AU)](readme.au.md)
 
 ## الملفات
 
@@ -14,7 +14,7 @@
 |---|---|
 | `SKILL.md` | تعريف المهارة: frontmatter + When to Use و Prerequisites ونوعا README و Procedure و Results Table Rules و Skeleton و Pitfalls و Verification و Languages |
 | `readme.md` | نسخة README بالإنجليزية (الافتراضية) |
-| `docs/readme.zh.md` و `docs/readme.id.md` و `docs/readme.ja.md` و `docs/readme.fr.md` و `docs/readme.ar.md` و `docs/readme.ru.md` | هذا README بالصينية والإندونيسية واليابانية والفرنسية والعربية والروسية |
+| `docs/readme.zh.md` و `docs/readme.id.md` و `docs/readme.ms.md` و `docs/readme.ja.md` و `docs/readme.fr.md` و `docs/readme.ar.md` و `docs/readme.ru.md` و `docs/readme.au.md` | هذا README بالصينية والإندونيسية والماليزية واليابانية والفرنسية والعربية والروسية والإنجليزية الأسترالية |
 
 ## التثبيت
 
@@ -102,7 +102,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | Antitextai `verify --strict` | غير مُتحقق منه في هذه الجلسة (الأمر لم يُنفَّذ) |
 | الحجم | **22,878 بايت** (`SKILL.md`، v0.5.0)؛ `readme.md` **6,910 بايت** |
 | الإصدار | tag **v0.5.0**؛ GitHub Release منشور في **2026-12-25** مع أصل `SKILL.md` (**22,878 بايت**) |
-| Docs | 6 نسخ تحت `docs/`، جميع أهداف محوّل اللغة موجودة |
+| Docs | 8 نسخ تحت `docs/`، جميع أهداف محوّل اللغة موجودة |
 | حالة التثبيت | مفعّلة في `~/.claude/skills/readme-writing-capitalpluse/` و `~/.config/opencode/skills/readme-writing-capitalpluse/` |
 
 ## هيكل المجلد
@@ -114,14 +114,16 @@ readmeskill/
 └── docs/
     ├── readme.zh.md
     ├── readme.id.md
+    ├── readme.ms.md
     ├── readme.ja.md
     ├── readme.fr.md
     ├── readme.ar.md
-    └── readme.ru.md
+    ├── readme.ru.md
+    └── readme.au.md
 ```
 
 ## ملاحظات
 
 - هذه حزمة مهارة، وليست مستودع تحليل؛ هذا README نسخة معدّلة من Type 2 لتوثيق محتويات المجلد.
 - لم يُشغَّل أي نموذج، لذلك يسجل قسم "النتائج الفعلية" نتائج الفحص الحقيقية.
-- اللغات: English (`readme.md`، الافتراضية)، Chinese (`docs/readme.zh.md`)، Indonesian (`docs/readme.id.md`)، Japanese (`docs/readme.ja.md`)، French (`docs/readme.fr.md`)، Arabic (`docs/readme.ar.md`)، Russian (`docs/readme.ru.md`).
+- اللغات: English (`readme.md`، الافتراضية)، Chinese (`docs/readme.zh.md`)، Indonesian (`docs/readme.id.md`)، Melayu (`docs/readme.ms.md`، اختياري)، Japanese (`docs/readme.ja.md`)، French (`docs/readme.fr.md`)، Arabic (`docs/readme.ar.md`)، Russian (`docs/readme.ru.md`)، English Australia (`docs/readme.au.md`، اختياري).

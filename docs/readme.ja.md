@@ -6,7 +6,7 @@
 [![Agent](https://img.shields.io/badge/Agent-Codex,_Cursor,_Grok,_OpenCode,_pi,_Antigravity,_Claude_Code-green.svg)](https://github.com/satriazoid/readmeskill#installation)
 [![Release](https://img.shields.io/badge/Release-v0.5.0-blue.svg)](https://github.com/satriazoid/readmeskill/releases)
 
-[English](../readme.md) · [中文](readme.zh.md) · [Bahasa Indonesia](readme.id.md) · **日本語** · [Français](readme.fr.md) · [العربية](readme.ar.md) · [Русский](readme.ru.md)
+[English](../readme.md) · [中文](readme.zh.md) · [Bahasa Indonesia](readme.id.md) · [Bahasa Melayu](readme.ms.md) · **日本語** · [Français](readme.fr.md) · [العربية](readme.ar.md) · [Русский](readme.ru.md) · [English (AU)](readme.au.md)
 
 ## ファイル
 
@@ -14,7 +14,7 @@
 |---|---|
 | `SKILL.md` | スキルの定義: frontmatter + When to Use、Prerequisites、2 種類の README、Procedure、Results Table Rules、Skeleton、Pitfalls、Verification、Languages |
 | `readme.md` | 英語版 README（デフォルト） |
-| `docs/readme.zh.md`、`docs/readme.id.md`、`docs/readme.ja.md`、`docs/readme.fr.md`、`docs/readme.ar.md`、`docs/readme.ru.md` | この README の中国語版、インドネシア語版、日本語版、フランス語版、アラビア語版、ロシア語版 |
+| `docs/readme.zh.md`、`docs/readme.id.md`、`docs/readme.ms.md`、`docs/readme.ja.md`、`docs/readme.fr.md`、`docs/readme.ar.md`、`docs/readme.ru.md`、`docs/readme.au.md` | この README の中国語版、インドネシア語版、マレー語版、日本語版、フランス語版、アラビア語版、ロシア語版、オーストラリア英語版 |
 
 ## インストール
 
@@ -104,7 +104,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | サイズ | **22,878 バイト**（`SKILL.md`、v0.5.0）、`readme.md` **6,910 バイト** |
 | インストール状態 | `~/.claude/skills/readme-writing-capitalpluse/` と `~/.config/opencode/skills/readme-writing-capitalpluse/` で有効 |
 | リリース | タグ **v0.5.0** を push 済み。GitHub Release は **2026-12-25** に公開され、`SKILL.md` アセット（**22,878 バイト**）を添付 |
-| Docs | `docs/` 配下に 6 言語版、言語切替の全リンク先が存在 |
+| Docs | `docs/` 配下に 8 言語版、言語切替の全リンク先が存在 |
 
 ## フォルダ構成
 
@@ -115,14 +115,16 @@ readmeskill/
 └── docs/
     ├── readme.zh.md
     ├── readme.id.md
+    ├── readme.ms.md
     ├── readme.ja.md
     ├── readme.fr.md
     ├── readme.ar.md
-    └── readme.ru.md
+    ├── readme.ru.md
+    └── readme.au.md
 ```
 
 ## 注意
 
 - これはスキルのパッケージであり、分析リポジトリではありません。この README は Type 2 を応用してフォルダの中身を説明しています。
 - モデルは実行していないため、"実際の結果" には実測チェックの結果を記載しています。
-- 言語: English（`readme.md`、デフォルト）、Chinese（`docs/readme.zh.md`）、Indonesian（`docs/readme.id.md`）、Japanese（`docs/readme.ja.md`）、French（`docs/readme.fr.md`）、Arabic（`docs/readme.ar.md`）、Russian（`docs/readme.ru.md`）。
+- 言語: English（`readme.md`、デフォルト）、Chinese（`docs/readme.zh.md`）、Indonesian（`docs/readme.id.md`）、Melayu（`docs/readme.ms.md`、オプション）、Japanese（`docs/readme.ja.md`）、French（`docs/readme.fr.md`）、Arabic（`docs/readme.ar.md`）、Russian（`docs/readme.ru.md`）、English Australia（`docs/readme.au.md`、オプション）。

@@ -6,7 +6,7 @@
 [![Agent](https://img.shields.io/badge/Agent-Codex,_Cursor,_Grok,_OpenCode,_pi,_Antigravity,_Claude_Code-green.svg)](https://github.com/satriazoid/readmeskill#installation)
 [![Release](https://img.shields.io/badge/Release-v0.5.0-blue.svg)](https://github.com/satriazoid/readmeskill/releases)
 
-[English](../readme.md) · [中文](readme.zh.md) · **Bahasa Indonesia** · [日本語](readme.ja.md) · [Français](readme.fr.md) · [العربية](readme.ar.md) · [Русский](readme.ru.md)
+[English](../readme.md) · [中文](readme.zh.md) · **Bahasa Indonesia** · [Bahasa Melayu](readme.ms.md) · [日本語](readme.ja.md) · [Français](readme.fr.md) · [العربية](readme.ar.md) · [Русский](readme.ru.md) · [English (AU)](readme.au.md)
 
 ## File
 
@@ -14,7 +14,7 @@
 |---|---|
 | `SKILL.md` | Definisi skill: frontmatter + When to Use, Prerequisites, dua tipe README, Procedure, Results Table Rules, Skeleton, Pitfalls, Verification, Languages |
 | `readme.md` | README bahasa Inggris (default) |
-| `docs/readme.zh.md`, `docs/readme.id.md`, `docs/readme.ja.md`, `docs/readme.fr.md`, `docs/readme.ar.md`, `docs/readme.ru.md` | README ini dalam bahasa Mandarin, Indonesia, Jepang, Prancis, Arab, Rusia |
+| `docs/readme.zh.md`, `docs/readme.id.md`, `docs/readme.ms.md`, `docs/readme.ja.md`, `docs/readme.fr.md`, `docs/readme.ar.md`, `docs/readme.ru.md`, `docs/readme.au.md` | README ini dalam bahasa Mandarin, Indonesia, Melayu, Jepang, Prancis, Arab, Rusia, dan Inggris Australia |
 
 ## Pemasangan
 
@@ -104,7 +104,7 @@ Pengecekan nyata atas `SKILL.md` (bukan placeholder):
 | Ukuran | **22.878 byte** (`SKILL.md`, v0.5.0); `readme.md` **6.910 byte** |
 | Rilis | tag **v0.5.0**; GitHub Release terbit **2026-12-25** dengan aset `SKILL.md` (**22.878 byte**) |
 | Status pasang | aktif di `~/.claude/skills/readme-writing-capitalpluse/` dan `~/.config/opencode/skills/readme-writing-capitalpluse/` |
-| Docs | 6 varian di bawah `docs/`, semua target pengalih bahasa ada |
+| Docs | 8 varian di bawah `docs/`, semua target pengalih bahasa ada |
 
 ## Struktur Folder
 
@@ -115,14 +115,16 @@ readmeskill/
 └── docs/
     ├── readme.zh.md
     ├── readme.id.md
+    ├── readme.ms.md
     ├── readme.ja.md
     ├── readme.fr.md
     ├── readme.ar.md
-    └── readme.ru.md
+    ├── readme.ru.md
+    └── readme.au.md
 ```
 
 ## Catatan
 
 - Ini paket skill, bukan repo analisis; README ini adaptasi Type 2 untuk mendokumentasikan isi folder.
 - Tidak ada model yang dijalankan, sehingga "Hasil Eksekusi Aktual" berisi hasil pengecekan nyata.
-- Bahasa: English (`readme.md`, default), Chinese (`docs/readme.zh.md`), Indonesian (`docs/readme.id.md`), Japanese (`docs/readme.ja.md`), French (`docs/readme.fr.md`), Arabic (`docs/readme.ar.md`), Russian (`docs/readme.ru.md`).
+- Bahasa: English (`readme.md`, default), Chinese (`docs/readme.zh.md`), Indonesian (`docs/readme.id.md`), Melayu (`docs/readme.ms.md`, opsional), Japanese (`docs/readme.ja.md`), French (`docs/readme.fr.md`), Arabic (`docs/readme.ar.md`), Russian (`docs/readme.ru.md`), Inggris Australia (`docs/readme.au.md`, opsional).

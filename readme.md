@@ -6,7 +6,7 @@
 [![Agent](https://img.shields.io/badge/Agent-Codex,_Cursor,_Grok,_OpenCode,_pi,_Antigravity,_Claude_Code-green.svg)](https://github.com/satriazoid/readmeskill#installation)
 [![Release](https://img.shields.io/badge/Release-v0.5.0-blue.svg)](https://github.com/satriazoid/readmeskill/releases)
 
-**English** · [中文](docs/readme.zh.md) · [Bahasa Indonesia](docs/readme.id.md) · [日本語](docs/readme.ja.md) · [Français](docs/readme.fr.md) · [العربية](docs/readme.ar.md) · [Русский](docs/readme.ru.md)
+**English** · [中文](docs/readme.zh.md) · [Bahasa Indonesia](docs/readme.id.md) · [Bahasa Melayu](docs/readme.ms.md) · [日本語](docs/readme.ja.md) · [Français](docs/readme.fr.md) · [العربية](docs/readme.ar.md) · [Русский](docs/readme.ru.md) · [English (AU)](docs/readme.au.md)
 
 ## Files
 
@@ -14,7 +14,7 @@
 |---|---|
 | `SKILL.md` | Skill definition: frontmatter + When to Use, Prerequisites, two README types, Procedure, Results Table Rules, format rules, Skeletons, Pitfalls, Verification, Languages |
 | `readme.md` | English README (default) |
-| `docs/readme.zh.md`, `docs/readme.id.md`, `docs/readme.ja.md`, `docs/readme.fr.md`, `docs/readme.ar.md`, `docs/readme.ru.md` | This README in Chinese, Indonesian, Japanese, French, Arabic, Russian |
+| `docs/readme.zh.md`, `docs/readme.id.md`, `docs/readme.ms.md`, `docs/readme.ja.md`, `docs/readme.fr.md`, `docs/readme.ar.md`, `docs/readme.ru.md`, `docs/readme.au.md` | This README in Chinese, Indonesian, Malay, Japanese, French, Arabic, Russian, Australian English |
 
 ## Installation
 
@@ -104,7 +104,7 @@ Real checks on `SKILL.md` from this working tree (measured, not placeholders):
 | Size | **22,878 bytes** (`SKILL.md`, v0.5.0); `readme.md` **6,910 bytes** |
 | Release | tag **v0.5.0**; GitHub Release published **2026-12-25** with a `SKILL.md` asset (**22,878 bytes**) |
 | Install status | present at `~/.claude/skills/readme-writing-capitalpluse/` and `~/.config/opencode/skills/readme-writing-capitalpluse/` |
-| Docs | 6 variants under `docs/`, all targets in the language switcher exist |
+| Docs | 8 variants under `docs/`, all targets in the language switcher exist |
 
 Not verified in this session: `antitextai verify --strict` (the command was not run, so no dirty/clean claim is made here).
 
@@ -117,15 +117,17 @@ readmeskill/
 └── docs/
     ├── readme.zh.md
     ├── readme.id.md
+    ├── readme.ms.md
     ├── readme.ja.md
     ├── readme.fr.md
     ├── readme.ar.md
-    └── readme.ru.md
+    ├── readme.ru.md
+    └── readme.au.md
 ```
 
 ## Notes
 
 - This is a skill package, not an analysis repo; this README is a Type 2 adaptation documenting the folder contents.
 - No model was run, so "Actual Results" records the real file checks instead.
-- Languages: English (`readme.md`, default), Chinese (`docs/readme.zh.md`), Indonesian (`docs/readme.id.md`), Japanese (`docs/readme.ja.md`), French (`docs/readme.fr.md`), Arabic (`docs/readme.ar.md`), Russian (`docs/readme.ru.md`).
+- Languages: English (`readme.md`, default), Chinese (`docs/readme.zh.md`), Indonesian (`docs/readme.id.md`), Malay (`docs/readme.ms.md`, optional), Japanese (`docs/readme.ja.md`), French (`docs/readme.fr.md`), Arabic (`docs/readme.ar.md`), Russian (`docs/readme.ru.md`), Australian English (`docs/readme.au.md`, optional).
 - For education, exploration, and research only.
