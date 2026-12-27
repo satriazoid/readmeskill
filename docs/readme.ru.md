@@ -1,4 +1,4 @@
-# readme-writing-capitalpluse - Навык написания README
+# readme-writing-skill - Навык написания README
 
 > Навык в одном файле (`SKILL.md`) для написания README.md по двум структурам: README портала (Type 1) и README подпроекта (Type 2).
 
@@ -33,7 +33,7 @@
 Windows (PowerShell), общая папка:
 
 ```powershell
-$dir = "$env:USERPROFILE\.agents\skills\readme-writing-capitalpluse"
+$dir = "$env:USERPROFILE\.agents\skills\readme-writing-skill"
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md" -OutFile "$dir\SKILL.md"
 ```
@@ -41,27 +41,27 @@ Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main
 macOS / Linux:
 
 ```bash
-mkdir -p ~/.agents/skills/readme-writing-capitalpluse
+mkdir -p ~/.agents/skills/readme-writing-skill
 curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
-  -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
+  -o ~/.agents/skills/readme-writing-skill/SKILL.md
 ```
 
 Claude Code нужна вторая копия:
 
 ```bash
-mkdir -p ~/.claude/skills/readme-writing-capitalpluse
+mkdir -p ~/.claude/skills/readme-writing-skill
 curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
-  -o ~/.claude/skills/readme-writing-capitalpluse/SKILL.md
+  -o ~/.claude/skills/readme-writing-skill/SKILL.md
 ```
 
 
-Уровень проекта: положите тот же файл в `.agents/skills/readme-writing-capitalpluse/SKILL.md` в корне репозитория; Claude Code читает там `.claude/skills/`, Codex также читает `.codex/skills/`, а Cursor и Grok читают `.cursor/skills/`.
+Уровень проекта: положите тот же файл в `.agents/skills/readme-writing-skill/SKILL.md` в корне репозитория; Claude Code читает там `.claude/skills/`, Codex также читает `.codex/skills/`, а Cursor и Grok читают `.cursor/skills/`.
 
 Шаги:
 
 1. Выполните команду для вашего агента и ОС.
 2. Перезагрузите агента. Claude Code и OpenCode следят за своими папками навыков и подхватят файл; Codex и Cursor могут потребовать перезапуска, чтобы показать его.
-3. Убедитесь, что файл начинается с `name: readme-writing-capitalpluse`. `description` - то, по чему агент сопоставляет задачи, поэтому оставьте её без изменений.
+3. Убедитесь, что файл начинается с `name: readme-writing-skill`. `description` - то, по чему агент сопоставляет задачи, поэтому оставьте её без изменений.
 
 Чтобы зафиксировать release вместо следования за `main`, замените `main` в URL на текущий тег `v0.5.0` (`v0.4.0` и `v0.4.1` тоже можно фиксировать). Тот же файл приложен к release v0.5.0: https://github.com/satriazoid/readmeskill/releases/download/v0.5.0/SKILL.md. Обновление: снова выполните ту же команду; `-OutFile` и `-o` перезаписывают существующий файл.
 
@@ -103,7 +103,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | Размер | **22 878 байт** (`SKILL.md`, v0.5.0); `readme.md` **6 910 байт** |
 | Релиз | тег **v0.5.0** запушен; GitHub Release опубликован **2026-12-25** с ассетом `SKILL.md` (**22 878 байт**) |
 | Docs | 8 вариантов в `docs/`, все цели переключателя языка существуют |
-| Статус установки | активен в `~/.claude/skills/readme-writing-capitalpluse/` и `~/.config/opencode/skills/readme-writing-capitalpluse/` |
+| Статус установки | активен в `~/.claude/skills/readme-writing-skill/` и `~/.config/opencode/skills/readme-writing-skill/` |
 
 ## Структура папок
 

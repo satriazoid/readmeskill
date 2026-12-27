@@ -1,4 +1,4 @@
-# readme-writing-capitalpluse - README 作成スキル
+# readme-writing-skill - README 作成スキル
 
 > 単一ファイルのスキル（`SKILL.md`）。README.md を 2 種類の構成で書くための技能です。portal README（Type 1）とサブプロジェクト README（Type 2）。
 
@@ -35,7 +35,7 @@
 Windows（PowerShell）、共有フォルダ:
 
 ```powershell
-$dir = "$env:USERPROFILE\.agents\skills\readme-writing-capitalpluse"
+$dir = "$env:USERPROFILE\.agents\skills\readme-writing-skill"
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md" -OutFile "$dir\SKILL.md"
 ```
@@ -43,26 +43,26 @@ Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main
 macOS / Linux:
 
 ```bash
-mkdir -p ~/.agents/skills/readme-writing-capitalpluse
+mkdir -p ~/.agents/skills/readme-writing-skill
 curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
-  -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
+  -o ~/.agents/skills/readme-writing-skill/SKILL.md
 ```
 
 Claude Code には 2 つ目のコピーが必要です:
 
 ```bash
-mkdir -p ~/.claude/skills/readme-writing-capitalpluse
+mkdir -p ~/.claude/skills/readme-writing-skill
 curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
-  -o ~/.claude/skills/readme-writing-capitalpluse/SKILL.md
+  -o ~/.claude/skills/readme-writing-skill/SKILL.md
 ```
 
-プロジェクトスコープ: リポジトリのルートの `.agents/skills/readme-writing-capitalpluse/SKILL.md` に同じファイルを置きます。Claude Code はそこでは `.claude/skills/` を読み、Codex も `.codex/skills/` を読み、Cursor と Grok は `.cursor/skills/` を読みます。
+プロジェクトスコープ: リポジトリのルートの `.agents/skills/readme-writing-skill/SKILL.md` に同じファイルを置きます。Claude Code はそこでは `.claude/skills/` を読み、Codex も `.codex/skills/` を読み、Cursor と Grok は `.cursor/skills/` を読みます。
 
 手順:
 
 1. お使いのエージェントと OS のコマンドを実行します。
 2. エージェントをリロードします。Claude Code と OpenCode はスキルフォルダを監視して読み込みますが、Codex と Cursor は一覧に出すために再起動が必要な場合があります。
-3. ファイルの先頭が `name: readme-writing-capitalpluse` であることを確認します。`description` はエージェントがタスクを照合する根拠なので、そのままにします。
+3. ファイルの先頭が `name: readme-writing-skill` であることを確認します。`description` はエージェントがタスクを照合する根拠なので、そのままにします。
 
 `main` を追わずに特定の release に固定する場合は、URL の `main` を現在のタグ `v0.5.0` に置き換えます（`v0.4.0` と `v0.4.1` も固定できます）。同じファイルは v0.5.0 release にも添付されています: https://github.com/satriazoid/readmeskill/releases/download/v0.5.0/SKILL.md。更新する場合は同じコマンドを再実行します。`-OutFile` と `-o` はどちらも既存ファイルを上書きします。
 
@@ -102,7 +102,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | Frontmatter | `name`、`description`（**79 文字**）、`platforms` 完備 |
 | Antitextai `verify --strict` | このセッションでは検証せず（コマンド未実行） |
 | サイズ | **22,878 バイト**（`SKILL.md`、v0.5.0）、`readme.md` **6,910 バイト** |
-| インストール状態 | `~/.claude/skills/readme-writing-capitalpluse/` と `~/.config/opencode/skills/readme-writing-capitalpluse/` で有効 |
+| インストール状態 | `~/.claude/skills/readme-writing-skill/` と `~/.config/opencode/skills/readme-writing-skill/` で有効 |
 | リリース | タグ **v0.5.0** を push 済み。GitHub Release は **2026-12-25** に公開され、`SKILL.md` アセット（**22,878 バイト**）を添付 |
 | Docs | `docs/` 配下に 8 言語版、言語切替の全リンク先が存在 |
 

@@ -1,4 +1,4 @@
-# readme-writing-capitalpluse - Compétence de rédaction de README
+# readme-writing-skill - Compétence de rédaction de README
 
 > Compétence en un seul fichier (`SKILL.md`) pour rédiger README.md selon deux structures : README portail (Type 1) et README de sous-projet (Type 2).
 
@@ -33,7 +33,7 @@ La compétence est un seul fichier Markdown. Copiez `SKILL.md` dans le dossier d
 Windows (PowerShell), dossier partagé :
 
 ```powershell
-$dir = "$env:USERPROFILE\.agents\skills\readme-writing-capitalpluse"
+$dir = "$env:USERPROFILE\.agents\skills\readme-writing-skill"
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md" -OutFile "$dir\SKILL.md"
 ```
@@ -41,27 +41,27 @@ Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main
 macOS / Linux :
 
 ```bash
-mkdir -p ~/.agents/skills/readme-writing-capitalpluse
+mkdir -p ~/.agents/skills/readme-writing-skill
 curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
-  -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
+  -o ~/.agents/skills/readme-writing-skill/SKILL.md
 ```
 
 Claude Code a besoin de la seconde copie :
 
 ```bash
-mkdir -p ~/.claude/skills/readme-writing-capitalpluse
+mkdir -p ~/.claude/skills/readme-writing-skill
 curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
-  -o ~/.claude/skills/readme-writing-capitalpluse/SKILL.md
+  -o ~/.claude/skills/readme-writing-skill/SKILL.md
 ```
 
 
-Portée projet : placez le même fichier dans `.agents/skills/readme-writing-capitalpluse/SKILL.md` à la racine du dépôt ; Claude Code y lit `.claude/skills/`, Codex lit aussi `.codex/skills/`, et Cursor et Grok lisent `.cursor/skills/`.
+Portée projet : placez le même fichier dans `.agents/skills/readme-writing-skill/SKILL.md` à la racine du dépôt ; Claude Code y lit `.claude/skills/`, Codex lit aussi `.codex/skills/`, et Cursor et Grok lisent `.cursor/skills/`.
 
 Étapes :
 
 1. Exécutez la commande correspondant à votre agent et à votre OS.
 2. Rechargez l'agent. Claude Code et OpenCode surveillent leur dossier de compétences et l'adoptent ; Codex et Cursor peuvent nécessiter un redémarrage pour le lister.
-3. Vérifiez que le fichier commence par `name: readme-writing-capitalpluse`. `description` est ce que l'agent utilise pour correspondre aux tâches, alors laissez-la intacte.
+3. Vérifiez que le fichier commence par `name: readme-writing-skill`. `description` est ce que l'agent utilise pour correspondre aux tâches, alors laissez-la intacte.
 
 Pour épingler une release au lieu de suivre `main`, remplacez `main` dans l'URL par le tag courant `v0.5.0` (`v0.4.0` et `v0.4.1` restent épinglables). Le même fichier est aussi attaché à la release v0.5.0 : https://github.com/satriazoid/readmeskill/releases/download/v0.5.0/SKILL.md. Mise à jour : relancez la même commande ; `-OutFile` et `-o` écrasent le fichier existant.
 
@@ -102,7 +102,7 @@ Vérifications réelles sur `SKILL.md` (pas des placeholders) :
 | Antitextai `verify --strict` | non vérifié dans cette session (commande non exécutée) |
 | Taille | **22 878 octets** (`SKILL.md`, v0.5.0) ; `readme.md` **6 910 octets** |
 | Release | tag **v0.5.0** ; GitHub Release publiée le **2026-12-25** avec un asset `SKILL.md` (**22 878 octets**) |
-| État d'installation | actif dans `~/.claude/skills/readme-writing-capitalpluse/` et `~/.config/opencode/skills/readme-writing-capitalpluse/` |
+| État d'installation | actif dans `~/.claude/skills/readme-writing-skill/` et `~/.config/opencode/skills/readme-writing-skill/` |
 | Docs | 8 variantes sous `docs/`, toutes les cibles du sélecteur de langue existent |
 
 ## Arborescence

@@ -1,4 +1,4 @@
-# readme-writing-capitalpluse - Skill Penulisan README
+# readme-writing-skill - Skill Penulisan README
 
 > Skill tunggal (`SKILL.md`) untuk menulis README.md dalam dua tata letak: README portal (Type 1) dan README sub-proyek (Type 2).
 
@@ -35,7 +35,7 @@ Skill ini adalah satu file Markdown. Salin `SKILL.md` ke folder skill yang dipin
 Windows (PowerShell), folder bersama:
 
 ```powershell
-$dir = "$env:USERPROFILE\.agents\skills\readme-writing-capitalpluse"
+$dir = "$env:USERPROFILE\.agents\skills\readme-writing-skill"
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md" -OutFile "$dir\SKILL.md"
 ```
@@ -43,26 +43,26 @@ Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main
 macOS / Linux:
 
 ```bash
-mkdir -p ~/.agents/skills/readme-writing-capitalpluse
+mkdir -p ~/.agents/skills/readme-writing-skill
 curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
-  -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
+  -o ~/.agents/skills/readme-writing-skill/SKILL.md
 ```
 
 Claude Code butuh salinan kedua:
 
 ```bash
-mkdir -p ~/.claude/skills/readme-writing-capitalpluse
+mkdir -p ~/.claude/skills/readme-writing-skill
 curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
-  -o ~/.claude/skills/readme-writing-capitalpluse/SKILL.md
+  -o ~/.claude/skills/readme-writing-skill/SKILL.md
 ```
 
-Tingkat proyek: taruh file yang sama di `.agents/skills/readme-writing-capitalpluse/SKILL.md` di akar repo; Claude Code membaca `.claude/skills/` di sana, Codex juga membaca `.codex/skills/`, dan Cursor serta Grok membaca `.cursor/skills/`.
+Tingkat proyek: taruh file yang sama di `.agents/skills/readme-writing-skill/SKILL.md` di akar repo; Claude Code membaca `.claude/skills/` di sana, Codex juga membaca `.codex/skills/`, dan Cursor serta Grok membaca `.cursor/skills/`.
 
 Langkah:
 
 1. Jalankan perintah sesuai agen dan OS Anda.
 2. Muat ulang agen. Claude Code dan OpenCode memantau folder skill dan langsung membacanya; Codex dan Cursor mungkin perlu restart agar terdaftar.
-3. Pastikan file diawali `name: readme-writing-capitalpluse`. `description` adalah dasar agen mencocokkan tugas, jadi biarkan apa adanya.
+3. Pastikan file diawali `name: readme-writing-skill`. `description` adalah dasar agen mencocokkan tugas, jadi biarkan apa adanya.
 
 Untuk mengunci ke release tertentu alih-alih mengikuti `main`, ganti `main` pada URL dengan tag saat ini `v0.5.0` (`v0.4.0` dan `v0.4.1` masih bisa dipatok). File yang sama juga dilampirkan pada release v0.5.0: https://github.com/satriazoid/readmeskill/releases/download/v0.5.0/SKILL.md. Memperbarui: jalankan perintah yang sama lagi; `-OutFile` dan `-o` menimpa file lama.
 
@@ -103,7 +103,7 @@ Pengecekan nyata atas `SKILL.md` (bukan placeholder):
 | Antitextai `verify --strict` | tidak diverifikasi di sesi ini (perintah tidak dijalankan) |
 | Ukuran | **22.878 byte** (`SKILL.md`, v0.5.0); `readme.md` **6.910 byte** |
 | Rilis | tag **v0.5.0**; GitHub Release terbit **2026-12-25** dengan aset `SKILL.md` (**22.878 byte**) |
-| Status pasang | aktif di `~/.claude/skills/readme-writing-capitalpluse/` dan `~/.config/opencode/skills/readme-writing-capitalpluse/` |
+| Status pasang | aktif di `~/.claude/skills/readme-writing-skill/` dan `~/.config/opencode/skills/readme-writing-skill/` |
 | Docs | 8 varian di bawah `docs/`, semua target pengalih bahasa ada |
 
 ## Struktur Folder

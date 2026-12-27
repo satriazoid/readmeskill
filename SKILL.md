@@ -1,5 +1,5 @@
 ---
-name: readme-writing-capitalpluse
+name: readme-writing-skill
 description: Write README.md in portal and sub-project layouts with an Actual Results table.
 version: 0.5.0
 author: Satria Alfa, Hermes Agent
@@ -60,7 +60,7 @@ Antigravity all read. Claude Code is the exception and needs its own copy under
 Windows (PowerShell), shared folder:
 
 ```powershell
-$dir = "$env:USERPROFILE\.agents\skills\readme-writing-capitalpluse"
+$dir = "$env:USERPROFILE\.agents\skills\readme-writing-skill"
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md" -OutFile "$dir\SKILL.md"
 ```
@@ -68,20 +68,20 @@ Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main
 macOS / Linux:
 
 ```bash
-mkdir -p ~/.agents/skills/readme-writing-capitalpluse
+mkdir -p ~/.agents/skills/readme-writing-skill
 curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
-  -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
+  -o ~/.agents/skills/readme-writing-skill/SKILL.md
 ```
 
 Claude Code needs the second copy:
 
 ```bash
-mkdir -p ~/.claude/skills/readme-writing-capitalpluse
+mkdir -p ~/.claude/skills/readme-writing-skill
 curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
-  -o ~/.claude/skills/readme-writing-capitalpluse/SKILL.md
+  -o ~/.claude/skills/readme-writing-skill/SKILL.md
 ```
 
-Project scope: put the same file at `.agents/skills/readme-writing-capitalpluse/SKILL.md`
+Project scope: put the same file at `.agents/skills/readme-writing-skill/SKILL.md`
 in the repo root; Claude Code reads `.claude/skills/` there instead, Codex also
 reads `.codex/skills/`, and Cursor and Grok read `.cursor/skills/`.
 
@@ -90,7 +90,7 @@ Steps:
 1. Run the command for your agent and OS.
 2. Reload the agent. Claude Code and OpenCode watch their skill folders and pick the
    file up; Codex and Cursor may need a restart to list it.
-3. Check the file starts with `name: readme-writing-capitalpluse`. `description` is
+3. Check the file starts with `name: readme-writing-skill`. `description` is
    what the agent matches tasks against, so leave it intact.
 
 To pin a release instead of the moving `main` branch, replace `main` in the URL with

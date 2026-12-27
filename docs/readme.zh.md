@@ -1,4 +1,4 @@
-# readme-writing-capitalpluse - README 写作技能
+# readme-writing-skill - README 写作技能
 
 > 单文件技能（`SKILL.md`），用于按两种布局编写 README.md：portal README（Type 1）与子项目 README（Type 2）。
 
@@ -33,7 +33,7 @@
 Windows（PowerShell），共享文件夹：
 
 ```powershell
-$dir = "$env:USERPROFILE\.agents\skills\readme-writing-capitalpluse"
+$dir = "$env:USERPROFILE\.agents\skills\readme-writing-skill"
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md" -OutFile "$dir\SKILL.md"
 ```
@@ -43,27 +43,27 @@ Claude Code 请把 `.agents` 换成 `.claude`；OpenCode 原生文件夹请把 `
 macOS / Linux：
 
 ```bash
-mkdir -p ~/.agents/skills/readme-writing-capitalpluse
+mkdir -p ~/.agents/skills/readme-writing-skill
 curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
-  -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
+  -o ~/.agents/skills/readme-writing-skill/SKILL.md
 ```
 
 Claude Code 需要第二份副本：
 
 ```bash
-mkdir -p ~/.claude/skills/readme-writing-capitalpluse
+mkdir -p ~/.claude/skills/readme-writing-skill
 curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
-  -o ~/.claude/skills/readme-writing-capitalpluse/SKILL.md
+  -o ~/.claude/skills/readme-writing-skill/SKILL.md
 ```
 
 
-项目级：把同一文件放到仓库根目录的 `.agents/skills/readme-writing-capitalpluse/SKILL.md`；Claude Code 在那里改读 `.claude/skills/`，Codex 也会读 `.codex/skills/`，Cursor 和 Grok 读取 `.cursor/skills/`。
+项目级：把同一文件放到仓库根目录的 `.agents/skills/readme-writing-skill/SKILL.md`；Claude Code 在那里改读 `.claude/skills/`，Codex 也会读 `.codex/skills/`，Cursor 和 Grok 读取 `.cursor/skills/`。
 
 步骤：
 
 1. 按你的代理和操作系统运行上面的命令。
 2. 重载代理。Claude Code 和 OpenCode 会监视技能文件夹并自动读取；Codex 和 Cursor 可能需要重启才能列出。
-3. 确认文件开头为 `name: readme-writing-capitalpluse`。`description` 是代理匹配任务的依据，请保持原样。
+3. 确认文件开头为 `name: readme-writing-skill`。`description` 是代理匹配任务的依据，请保持原样。
 
 若要固定到某个 release 而不是随 `main` 变动，把 URL 中的 `main` 换成当前标签 `v0.5.0`（`v0.4.0`、`v0.4.1` 仍可固定）。同一文件也附在 v0.5.0 release 上：https://github.com/satriazoid/readmeskill/releases/download/v0.5.0/SKILL.md。更新：重新运行同一命令，`-OutFile` 与 `-o` 都会覆盖原文件。
 
@@ -104,7 +104,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | Antitextai `verify --strict` | 本会话中未验证（命令未运行） |
 | 大小 | **22,878 字节**（`SKILL.md`，v0.5.0）；`readme.md` **6,910 字节** |
 | Release | 标签 **v0.5.0** 已推送；GitHub Release 于 **2026-12-25** 发布，附 `SKILL.md` 资产（**22,878 字节**） |
-| 安装状态 | 已激活于 `~/.claude/skills/readme-writing-capitalpluse/` 和 `~/.config/opencode/skills/readme-writing-capitalpluse/` |
+| 安装状态 | 已激活于 `~/.claude/skills/readme-writing-skill/` 和 `~/.config/opencode/skills/readme-writing-skill/` |
 | Docs | `docs/` 下有 8 个变体，语言切换器中的所有目标均存在 |
 
 ## 目录结构

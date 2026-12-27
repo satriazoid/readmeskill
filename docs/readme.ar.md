@@ -1,4 +1,4 @@
-# readme-writing-capitalpluse - مهارة كتابة README
+# readme-writing-skill - مهارة كتابة README
 
 > مهارة في ملف واحد (`SKILL.md`) لكتابة README.md وفق هيكلين: README بوابة (Type 1) و README مشروع فرعي (Type 2).
 
@@ -33,7 +33,7 @@
 Windows (PowerShell)، المجلد المشترك:
 
 ```powershell
-$dir = "$env:USERPROFILE\.agents\skills\readme-writing-capitalpluse"
+$dir = "$env:USERPROFILE\.agents\skills\readme-writing-skill"
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md" -OutFile "$dir\SKILL.md"
 ```
@@ -41,27 +41,27 @@ Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main
 macOS / Linux:
 
 ```bash
-mkdir -p ~/.agents/skills/readme-writing-capitalpluse
+mkdir -p ~/.agents/skills/readme-writing-skill
 curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
-  -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
+  -o ~/.agents/skills/readme-writing-skill/SKILL.md
 ```
 
 Claude Code يحتاج إلى نسخة ثانية:
 
 ```bash
-mkdir -p ~/.claude/skills/readme-writing-capitalpluse
+mkdir -p ~/.claude/skills/readme-writing-skill
 curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
-  -o ~/.claude/skills/readme-writing-capitalpluse/SKILL.md
+  -o ~/.claude/skills/readme-writing-skill/SKILL.md
 ```
 
 
-على مستوى المشروع: ضع نفس الملف في `.agents/skills/readme-writing-capitalpluse/SKILL.md` في جذر المستودع؛ يقرأ Claude Code `.claude/skills/` هناك، ويقرأ Codex أيضًا `.codex/skills/`، ويقرأ Cursor و Grok `.cursor/skills/`.
+على مستوى المشروع: ضع نفس الملف في `.agents/skills/readme-writing-skill/SKILL.md` في جذر المستودع؛ يقرأ Claude Code `.claude/skills/` هناك، ويقرأ Codex أيضًا `.codex/skills/`، ويقرأ Cursor و Grok `.cursor/skills/`.
 
 الخطوات:
 
 1. نفِّذ الأمر المطابق لوكيلك ونظام تشغيلك.
 2. أعد تحميل الوكيل. يراقب Claude Code و OpenCode مجلد مهاراتهما ويلتقطانه؛ وقد يحتاج Codex و Cursor إلى إعادة تشغيل لإدراجه.
-3. تأكد أن الملف يبدأ بـ `name: readme-writing-capitalpluse`. `description` هو ما يطابق عليه الوكيل المهام، فاتركه دون تغيير.
+3. تأكد أن الملف يبدأ بـ `name: readme-writing-skill`. `description` هو ما يطابق عليه الوكيل المهام، فاتركه دون تغيير.
 
 للتثبيت على release بدلًا من تتبع `main`، استبدل `main` في الرابط بالـtag الحالي `v0.5.0` (وما زال **v0.4.0** و **v0.4.1** قابلين للتثبيت). الملف نفسه مرفق أيضًا بـ release v0.5.0: https://github.com/satriazoid/readmeskill/releases/download/v0.5.0/SKILL.md. التحديث: أعد تشغيل نفس الأمر؛ يستبدل `-OutFile` و `-o` الملف الموجود.
 
@@ -103,7 +103,7 @@ curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.m
 | الحجم | **22,878 بايت** (`SKILL.md`، v0.5.0)؛ `readme.md` **6,910 بايت** |
 | الإصدار | tag **v0.5.0**؛ GitHub Release منشور في **2026-12-25** مع أصل `SKILL.md` (**22,878 بايت**) |
 | Docs | 8 نسخ تحت `docs/`، جميع أهداف محوّل اللغة موجودة |
-| حالة التثبيت | مفعّلة في `~/.claude/skills/readme-writing-capitalpluse/` و `~/.config/opencode/skills/readme-writing-capitalpluse/` |
+| حالة التثبيت | مفعّلة في `~/.claude/skills/readme-writing-skill/` و `~/.config/opencode/skills/readme-writing-skill/` |
 
 ## هيكل المجلد
 

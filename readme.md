@@ -1,4 +1,4 @@
-# readme-writing-capitalpluse - README Writing Skill
+# readme-writing-skill - README Writing Skill
 
 > Single-file skill (`SKILL.md`) for writing `readme.md` in two layouts: portal README (Type 1) and sub-project README (Type 2).
 
@@ -35,7 +35,7 @@ The skill is one Markdown file. Copy `SKILL.md` into the skills folder your agen
 Windows (PowerShell), shared folder:
 
 ```powershell
-$dir = "$env:USERPROFILE\.agents\skills\readme-writing-capitalpluse"
+$dir = "$env:USERPROFILE\.agents\skills\readme-writing-skill"
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md" -OutFile "$dir\SKILL.md"
 ```
@@ -43,26 +43,26 @@ Invoke-WebRequest "https://raw.githubusercontent.com/satriazoid/readmeskill/main
 macOS / Linux:
 
 ```bash
-mkdir -p ~/.agents/skills/readme-writing-capitalpluse
+mkdir -p ~/.agents/skills/readme-writing-skill
 curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
-  -o ~/.agents/skills/readme-writing-capitalpluse/SKILL.md
+  -o ~/.agents/skills/readme-writing-skill/SKILL.md
 ```
 
 Claude Code needs the second copy:
 
 ```bash
-mkdir -p ~/.claude/skills/readme-writing-capitalpluse
+mkdir -p ~/.claude/skills/readme-writing-skill
 curl -fsSL https://raw.githubusercontent.com/satriazoid/readmeskill/main/SKILL.md \
-  -o ~/.claude/skills/readme-writing-capitalpluse/SKILL.md
+  -o ~/.claude/skills/readme-writing-skill/SKILL.md
 ```
 
-Project scope: put the same file at `.agents/skills/readme-writing-capitalpluse/SKILL.md` in the repo root; Claude Code reads `.claude/skills/` there instead, and Codex also reads `.codex/skills/`. Cursor and Grok additionally read `.cursor/skills/`.
+Project scope: put the same file at `.agents/skills/readme-writing-skill/SKILL.md` in the repo root; Claude Code reads `.claude/skills/` there instead, and Codex also reads `.codex/skills/`. Cursor and Grok additionally read `.cursor/skills/`.
 
 Steps:
 
 1. Run the command for your agent and OS.
 2. Reload the agent. Claude Code and OpenCode watch their skill folders and pick the file up; Codex and Cursor may need a restart to list it.
-3. Check the file starts with `name: readme-writing-capitalpluse`. `description` is what the agent matches tasks against, so leave it intact.
+3. Check the file starts with `name: readme-writing-skill`. `description` is what the agent matches tasks against, so leave it intact.
 
 To pin instead of following `main`, replace `main` in the URL with `v0.5.0`, the current release tag (`v0.4.0` and `v0.4.1` are still pinnable). The same file is also attached to the v0.5.0 release: https://github.com/satriazoid/readmeskill/releases/download/v0.5.0/SKILL.md
 
@@ -103,7 +103,7 @@ Real checks on `SKILL.md` from this working tree (measured, not placeholders):
 | Frontmatter | `description` **79 chars**, no `#` or escaping issues; name matches folder |
 | Size | **22,878 bytes** (`SKILL.md`, v0.5.0); `readme.md` **6,910 bytes** |
 | Release | tag **v0.5.0**; GitHub Release published **2026-12-25** with a `SKILL.md` asset (**22,878 bytes**) |
-| Install status | present at `~/.claude/skills/readme-writing-capitalpluse/` and `~/.config/opencode/skills/readme-writing-capitalpluse/` |
+| Install status | present at `~/.claude/skills/readme-writing-skill/` and `~/.config/opencode/skills/readme-writing-skill/` |
 | Docs | 8 variants under `docs/`, all targets in the language switcher exist |
 
 Not verified in this session: `antitextai verify --strict` (the command was not run, so no dirty/clean claim is made here).
