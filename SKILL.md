@@ -12,34 +12,31 @@ metadata:
     related_skills: [anti-slop, antitextai]
 ---
 
-# README Writing Skill: CapitalPulse Schema
+# README Writing Skill: Portal and Sub-Project Layout
 
-Author README.md files that follow the CapitalPulse layout. The repo has two
-README types: a parent portal README (Type 1) indexing N analysis sub-projects,
-and a per-sub-project README (Type 2) deep-diving each folder's notebooks. Both
-share a head (H1 + blockquote + badge stack); their bodies diverge. The schema is
-optimized for data-science / financial-analysis repos with several independent
-folders - scannable, uniform, and honest about execution results.
+Author README.md files for repos that hold several independent analysis folders.
+Such a repo has two README types: a parent portal README (Type 1) indexing N
+analysis sub-projects, and a per-sub-project README (Type 2) deep-diving each
+folder's notebooks. Both share a head (H1 + blockquote + badge stack); their
+bodies diverge. The schema is optimized for data-science / financial-analysis
+repos - scannable, uniform, and honest about execution results.
 
 This skill covers the parent README and the per-sub-project README. It does not
 cover app/service READMEs; use the normal project conventions for those.
 
-Reference corpus: `C:\System\Code\3-Satriazoid\Datascience\CapitalPluse\docs\readme.md`
-and its per-sub-project READMEs. Every layout claim below came from that repo.
-When this file and the repo disagree, re-read the repo and fix this file.
-
 File names: write the README as lowercase `readme.md`; `SKILL.md` is always
-uppercase. One sub-folder in the source ships uppercase `README.md`
-(`Analisis_laporan_keuangan_bri`): when rewriting an existing README in place,
-keep its existing name and case. Windows resolves either case, Linux does not.
+uppercase. When rewriting an existing README in place, keep its existing name
+and case - some repos ship uppercase `README.md`. Windows resolves either
+case, Linux does not.
 
 Default language is English, with English technical terms kept as-is (EDA,
 GARCH, walk-forward, silhouette, etc.). The root README keeps the English section
 labels `Project`, `Actual Results`, `Quick Start`, `Prerequisites`, `Execution`,
-`Folder Structure`, `Notes`, `Author`, `License`. Nested sub-project READMEs in
-the source are written in Indonesian with mixed labels (`Hasil Eksekusi Aktual`,
-`Prasyarat`, `Dependencies`, `Eksekusi`, `Struktur Folder`, `Catatan`,
-"Alur analisis:"), so keep the existing label language when rewriting one in place.
+`Folder Structure`, `Notes`, `Author`, `License`. When a repo's nested READMEs
+are already written in another language (often Indonesian, with labels such as
+`Hasil Eksekusi Aktual`, `Prasyarat`, `Dependencies`, `Eksekusi`, `Struktur
+Folder`, `Catatan`, "Alur analisis:"), keep the existing label language when
+rewriting one in place.
 
 ## Installing
 
@@ -171,23 +168,23 @@ Parent README order (top to bottom):
 4. `## Project` - table `| Folder | Contents |` listing every sub-folder, one-line scope.
 5. Per sub-project, numbered `1..N`:
    - `## <N>. <Name> - <Year>` - H2.
-   - Optional intro right under the H2: either a blockquote (`> ...`, section 1 in
-     the source) or a plain paragraph (sections 2, 3, 4, 5) - one short framing line,
-     not both.
-   - Bullets, one clause each: section 1 opens each with `- \`file.ext\` - <what it
-     does>`; sections 2-5 use topic bullets (`Dataset ...`, `Load full ...`,
-     `End-to-end ...`). Either way one clause per bullet.
+   - Optional intro right under the H2: either a blockquote (`> ...`) or a plain
+     paragraph - one short framing line, not both.
+   - Bullets, one clause each: the first section opens each bullet with
+     `- \`file.ext\` - <what it does>`; later sections use topic bullets
+     (`Dataset ...`, `Load full ...`, `End-to-end ...`). Either way one clause
+     per bullet.
    - `### <N>.1 Actual Results` - table `| Item | Value |` with real results.
    - `Full detail is in \`<folder>/readme.md\`.` - pointer to the nested README,
-     **only when the sub-folder actually has one** (source shows it on 3, 4, 5).
+     **only when the sub-folder actually has one**.
    - `**Tools**: Python, Jupyter, ...` - bold tool line.
 6. `## Quick Start` - `### Prerequisites` (Python version, venv) + `### Execution`
    (steps + a powershell example block).
-7. `## Folder Structure` - fenced code block tree of the whole repo (source uses
-   a plain fence with no language tag).
+7. `## Folder Structure` - fenced code block tree of the whole repo (plain
+   fence, no language tag).
 8. `## Notes` - bullets: data is live/snapshot, each sub-project has its own
    README, and a disclaimer that this is not investment advice.
-9. `## Author` - `name - role` (source: `satriazoid - Financial Data Analyst & Machine Learning Enthusiast`; add an email only when the repo has one).
+9. `## Author` - `name - role`; add an email only when the repo has one.
 10. `## License` - `This project is licensed under the [MIT License](LICENSE).`
 
 Numbering rule: the fixed H2s (`Project`, `Quick Start`, `Folder Structure`,
@@ -207,23 +204,21 @@ Order (top to bottom):
 2. `> <one-sentence summary>` - blockquote intro.
 3. Badge stack - 2-3 badges (Python, Data Source, plus Model/Notebook).
 4. Optional 1-2 sentence context paragraph right after the badges (e.g. "an
-   extension of module X", "all output is inside the notebook"). Sections 2/3 in
-   the source use it; forex/btc go straight to the table.
+   extension of module X", "all output is inside the notebook"). Some folders
+   use it; others go straight to the table.
 5. File table - heading `## Files` (canonical; keep `## Notebook` or `## File`
-   where an existing README already uses it - the source uses `## Notebook` in
-   bitcoin and `## File` in BRI); table `| File | Contents |` listing every
-   `.ipynb` / `.py` / `.csv` with a one-line scope.
+   where an existing README already uses it); table `| File | Contents |`
+   listing every `.ipynb` / `.py` / `.csv` with a one-line scope.
 6. Numbered analysis sections `## 1. <Title> (\`file.ipynb\`)` (drop the
-   parenthetical when the section is not a single-notebook deep-dive - BRI uses
-   `## 1. Dataset Input` and `## 2. Skema Analisis ...`):
+   parenthetical when the section is not a single-notebook deep-dive):
    - Optional "Analysis flow:" numbered pipeline (0-based steps: 0. configuration,
-     1. load data, ...). Used by forex and btc.
+     1. load data, ...).
    - Optional `### <Subsection>` deep-dives carrying comparison tables
      (estimators, metrics, hyperparameters, method A vs B).
-   - BRI-style uses numbered subsections `### N.1`, `### N.2`, `### N.3`.
+   - Multi-part analyses use numbered subsections `### N.1`, `### N.2`, `### N.3`.
 7. `## <N>. Actual Results` - the H2 that follows the last analysis section,
    numbered `N = number of analysis sections + 1` (never 2, 3 or 5 by position);
-   a numbered section may follow it (BRI: `## 4. Output di Notebook`).
+   a numbered section may follow it.
    Opening is a one-line honesty note ("real output, not placeholders; data is
    live so values can shift"). Then multiple `### <N>.x` tables; one closing
    narrative line after the table group (`Note:`, `Implication:`, or
@@ -236,7 +231,7 @@ Order (top to bottom):
 
 Variant notes: multi-method folders add a `| Aspect | Method A | Method B |`
 comparison table before the results. The file-table heading and the results
-number are fixed by the rules above, not by position in the source.
+number are fixed by the rules above, not by position.
 
 ## Procedure
 
@@ -344,7 +339,7 @@ shorten it to `For education, exploration, and research only.` Nothing else.
 ## Skeleton (Type 1: parent)
 
 ````markdown
-# CapitalPulse - Project Title
+# Project Name - Category
 > One-sentence summary of the whole repo.
 
 [![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://www.python.org/)
