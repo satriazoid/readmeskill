@@ -24,17 +24,22 @@ folders - scannable, uniform, and honest about execution results.
 This skill covers the parent README and the per-sub-project README. It does not
 cover app/service READMEs; use the normal project conventions for those.
 
-Reference corpus: `C:\System\Code\3-Satriazoid\Datascience\CapitalPluse\readme.md`
+Reference corpus: `C:\System\Code\3-Satriazoid\Datascience\CapitalPluse\docs\readme.md`
 and its per-sub-project READMEs. Every layout claim below came from that repo.
 When this file and the repo disagree, re-read the repo and fix this file.
 
-File names: the README is always lowercase `readme.md`; `SKILL.md` is always
-uppercase. Windows resolves either case, Linux does not - write the exact case.
+File names: write the README as lowercase `readme.md`; `SKILL.md` is always
+uppercase. One sub-folder in the source ships uppercase `README.md`
+(`Analisis_laporan_keuangan_bri`): when rewriting an existing README in place,
+keep its existing name and case. Windows resolves either case, Linux does not.
 
 Default language is English, with English technical terms kept as-is (EDA,
-GARCH, walk-forward, silhouette, etc.). Section labels stay in English exactly as
-in the source: `Project`, `Actual Results`, `Quick Start`, `Prerequisites`,
-`Execution`, `Folder Structure`, `Notes`, `Author`.
+GARCH, walk-forward, silhouette, etc.). The root README keeps the English section
+labels `Project`, `Actual Results`, `Quick Start`, `Prerequisites`, `Execution`,
+`Folder Structure`, `Notes`, `Author`, `License`. Nested sub-project READMEs in
+the source are written in Indonesian with mixed labels (`Hasil Eksekusi Aktual`,
+`Prasyarat`, `Dependencies`, `Eksekusi`, `Struktur Folder`, `Catatan`,
+"Alur analisis:"), so keep the existing label language when rewriting one in place.
 
 ## Installing
 
@@ -108,15 +113,15 @@ structurally identical; only labels and prose differ:
 
 | Language | README file | Section labels |
 |---|---|---|
-| English (default) | `readme.md` | Project, Actual Results, Quick Start, Prerequisites, Execution, Folder Structure, Notes, Author |
-| Chinese | `readme.zh.md` | 项目, 实际结果, 快速开始, 前置要求, 运行, 目录结构, 说明, 作者 |
-| Indonesian | `readme.id.md` | Project, Hasil Eksekusi Aktual, Quick Start, Prasyarat, Eksekusi, Struktur Folder, Catatan, Author |
-| Malay (optional) | `readme.ms.md` | Projek, Hasil Eksekusi Aktual, Quick Start, Prasyarat, Eksekusi, Struktur Folder, Catatan, Author |
-| Japanese | `readme.ja.md` | プロジェクト, 実際の結果, クイックスタート, 前提条件, 実行, フォルダ構成, 注意, 著者 |
-| French | `readme.fr.md` | Projet, Résultats réels, Démarrage rapide, Prérequis, Exécution, Arborescence, Remarques, Auteur |
-| Arabic | `readme.ar.md` | المشروع, النتائج الفعلية, البدء السريع, المتطلبات, التنفيذ, هيكل المجلد, ملاحظات, المؤلف |
-| Russian | `readme.ru.md` | Проект, Фактические результаты, Быстрый старт, Требования, Запуск, Структура папок, Примечания, Автор |
-| Australian English (optional) | `readme.au.md` | Project, Actual Results, Quick Start, Prerequisites, Execution, Folder Structure, Notes, Author |
+| English (default) | `readme.md` | Files, Installation, 1. Skill Contents, 2. Actual Results, Folder Structure, Notes |
+| Chinese | `readme.zh.md` | 文件, 安装, 1. 技能内容, 2. 实际结果, 目录结构, 说明 |
+| Indonesian | `readme.id.md` | File, Pemasangan, 1. Isi Skill, 2. Hasil Eksekusi Aktual, Struktur Folder, Catatan |
+| Malay (optional) | `readme.ms.md` | Fail, Pemasangan, 1. Kandungan Kemahiran, 2. Hasil Eksekusi Aktual, Struktur Folder, Catatan |
+| Japanese | `readme.ja.md` | ファイル, インストール, 1. スキルの内容, 2. 実際の結果, フォルダ構成, 注意 |
+| French | `readme.fr.md` | Fichiers, Installation, 1. Contenu de la compétence, 2. Résultats réels, Arborescence, Remarques |
+| Arabic | `readme.ar.md` | الملفات, التثبيت, 1. محتوى المهارة, 2. النتائج الفعلية, هيكل المجلد, ملاحظات |
+| Russian | `readme.ru.md` | Файлы, Установка, 1. Содержание навыка, 2. Фактические результаты, Структура папок, Примечания |
+| Australian English (optional) | `readme.au.md` | Files, Installation, 1. Skill Contents, 2. Actual Results, Folder Structure, Notes |
 
 Naming: the default English README is `readme.md`; the rest carry a language
 suffix - `readme.zh.md`, `readme.id.md`, `readme.ms.md`, `readme.ja.md`,
@@ -169,7 +174,9 @@ Parent README order (top to bottom):
    - Optional intro right under the H2: either a blockquote (`> ...`, section 1 in
      the source) or a plain paragraph (sections 2, 3, 4, 5) - one short framing line,
      not both.
-   - `- \`file.ext\` - <what it does>` - bullets, file name then action.
+   - Bullets, one clause each: section 1 opens each with `- \`file.ext\` - <what it
+     does>`; sections 2-5 use topic bullets (`Dataset ...`, `Load full ...`,
+     `End-to-end ...`). Either way one clause per bullet.
    - `### <N>.1 Actual Results` - table `| Item | Value |` with real results.
    - `Full detail is in \`<folder>/readme.md\`.` - pointer to the nested README,
      **only when the sub-folder actually has one** (source shows it on 3, 4, 5).
@@ -180,10 +187,11 @@ Parent README order (top to bottom):
    a plain fence with no language tag).
 8. `## Notes` - bullets: data is live/snapshot, each sub-project has its own
    README, and a disclaimer that this is not investment advice.
-9. `## Author` - `name (email) - role`.
+9. `## Author` - `name - role` (source: `satriazoid - Financial Data Analyst & Machine Learning Enthusiast`; add an email only when the repo has one).
+10. `## License` - `This project is licensed under the [MIT License](LICENSE).`
 
 Numbering rule: the fixed H2s (`Project`, `Quick Start`, `Folder Structure`,
-`Notes`, `Author`, and Type 2's `Files`) never carry a number. Analysis sections,
+`Notes`, `Author`, `License`, and Type 2's `Files`) never carry a number. Analysis sections,
 their subsections and the results section are numbered, contiguous, in reading
 order: `## 1.`, `### 1.1`, `## 2.`, `### 2.1`, ... No gaps, no reused numbers.
 
@@ -201,20 +209,25 @@ Order (top to bottom):
 4. Optional 1-2 sentence context paragraph right after the badges (e.g. "an
    extension of module X", "all output is inside the notebook"). Sections 2/3 in
    the source use it; forex/btc go straight to the table.
-5. File table - heading `## Files` (canonical; keep `## Notebook` only where an
-   existing README already uses it); table `| File | Contents |` listing every
+5. File table - heading `## Files` (canonical; keep `## Notebook` or `## File`
+   where an existing README already uses it - the source uses `## Notebook` in
+   bitcoin and `## File` in BRI); table `| File | Contents |` listing every
    `.ipynb` / `.py` / `.csv` with a one-line scope.
-6. Numbered analysis sections `## 1. <Title> (\`file.ipynb\`)`:
+6. Numbered analysis sections `## 1. <Title> (\`file.ipynb\`)` (drop the
+   parenthetical when the section is not a single-notebook deep-dive - BRI uses
+   `## 1. Dataset Input` and `## 2. Skema Analisis ...`):
    - Optional "Analysis flow:" numbered pipeline (0-based steps: 0. configuration,
      1. load data, ...). Used by forex and btc.
    - Optional `### <Subsection>` deep-dives carrying comparison tables
      (estimators, metrics, hyperparameters, method A vs B).
    - BRI-style uses numbered subsections `### N.1`, `### N.2`, `### N.3`.
 7. `## <N>. Actual Results` - the H2 that follows the last analysis section,
-   numbered `N = number of analysis sections + 1` (never 2, 3 or 5 by position).
+   numbered `N = number of analysis sections + 1` (never 2, 3 or 5 by position);
+   a numbered section may follow it (BRI: `## 4. Output di Notebook`).
    Opening is a one-line honesty note ("real output, not placeholders; data is
-   live so values can shift"). Then multiple `### <N>.x` tables, each with a
-   "Note:" or "Implication:" narrative line after the table.
+   live so values can shift"). Then multiple `### <N>.x` tables; one closing
+   narrative line after the table group (`Note:`, `Implication:`, or
+   `**Implikasi:**`), not necessarily after each table.
 8. `## Quick Start` - `### Prerequisites` + `### Dependencies` (a `pip install ...`
    block) + `### Execution` (the `jupyter notebook <file>.ipynb` commands).
 9. `## Folder Structure` - plain fence, includes `.gitignore` and any `data/`,
@@ -256,7 +269,7 @@ normal outcome.
       Bold every decisive number or verdict; include the exact date/source.
    c. Add the nested-README pointer (`Full detail is in \`<folder>/readme.md\`.`)
       **only if that sub-folder has its own README**, then the `**Tools**:` line.
-4. Add `## Quick Start`, `## Folder Structure`, `## Notes`, `## Author`.
+4. Add `## Quick Start`, `## Folder Structure`, `## Notes`, `## Author`, `## License`.
 
 Completion criterion (Type 1): every numbered sub-project has the file bullets, the
 `Actual Results` table, and the `**Tools**:` line; the nested-README pointer
@@ -269,12 +282,13 @@ and the per-section intro are included only when applicable.
 3. For each notebook, add `## <N>. <Title> (\`file.ipynb\`)` with the optional
    "Analysis flow:" pipeline and `###` deep-dive tables.
 4. Add `## <N>. Actual Results` with the honesty line and `### <N>.x` tables,
-   each followed by a "Note:" / "Implication:" line.
+   closed by one narrative line (`Note:`, `Implication:`, or `**Implikasi:**`).
 5. Add `## Quick Start` (Prerequisites + Dependencies + Execution), `## Folder Structure`,
    `## Notes`.
 
-Completion criterion (Type 2): the file table lists every file; each results table
-has a narrative line; Quick Start includes a `pip install` block and the run commands.
+Completion criterion (Type 2): the file table lists every file; the results section
+carries the honesty line and a closing narrative line; Quick Start includes a
+`pip install` block and the run commands.
 
 ## Results Table Rules (the signature of this schema)
 
@@ -392,7 +406,11 @@ Repo/
 
 ## Author
 
-name (email) - role
+name - role
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
 ````
 
 ## Skeleton (Type 2: sub-project)
@@ -478,7 +496,7 @@ sub/
 - Do not mention "last week", "recently" or "current" without an absolute date.
 - Do not add a TOC, emoji, dividers, or images unless the user asked for them.
 - Do not number the fixed sections (`Project`, `Quick Start`, `Folder Structure`,
-  `Notes`, `Author`, `Files`); they are unnumbered by design.
+  `Notes`, `Author`, `License`, `Files`); they are unnumbered by design.
 
 ## Verification
 
@@ -493,14 +511,15 @@ Type 1 (parent portal):
 - [ ] `## Quick Start` has prerequisites plus a runnable powershell example.
 - [ ] `## Folder Structure` tree matches the real layout.
 - [ ] `## Notes` states live-data behavior, nested READMEs, and the disclaimer.
-- [ ] `## Author` has `name (email) - role`.
+- [ ] `## Author` has `name - role` (add an email only when the repo has one).
+- [ ] `## License` has the `MIT License` line.
 
 Type 2 (sub-project):
 
 - [ ] One H1 + blockquote + 2-3 badges (+ optional context paragraph).
 - [ ] File table (`## Files`) lists every file in the folder.
 - [ ] Analysis sections are numbered `## N.` with optional "Analysis flow:" and `###` deep-dives.
-- [ ] `## N. Actual Results` has the honesty line, `### N.x` tables, and a narrative line per table.
+- [ ] `## N. Actual Results` has the honesty line, `### N.x` tables, and a closing narrative line.
 - [ ] `## Quick Start` has Prerequisites + a Dependencies (`pip install`) block + Execution commands.
 - [ ] `## Folder Structure` plain fence includes `.gitignore` and any `data/`/`scripts/`/`_build/`.
 - [ ] `## Notes` ends with the canonical disclaimer.
